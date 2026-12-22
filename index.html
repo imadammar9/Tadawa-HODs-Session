@@ -139,6 +139,23 @@ html.en .scard h3{font-size:29px}
 html.en .scard p{font-size:23px;line-height:1.5}
 html.en .qr b{text-align:center;line-height:1.3}
 html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
+
+/* marked screenshots */
+.mshot{align-self:start;aspect-ratio:720/1226;position:relative;border-radius:40px;overflow:hidden;direction:ltr;background:#fff;box-shadow:0 30px 70px rgba(17,94,109,.3),0 8px 20px rgba(0,0,0,.16)}
+.mshot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.mk{position:absolute;border:5px solid #E8563F;border-radius:18px;box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+.mk b{position:absolute;top:-26px;left:-14px;width:52px;height:52px;border-radius:50%;background:#E8563F;color:#fff;border:3px solid #fff;display:grid;place-items:center;font-size:26px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.c6 .card{padding:20px 30px}
+.c6 .icbox{width:52px;height:52px;border-radius:14px;font-size:28px;margin-bottom:10px}
+.c6 .card h3{font-size:30px}
+.c6 .card p{font-size:23px;line-height:1.55;margin-top:6px}
+/* referral detour */
+.detour{position:relative;height:120px;margin-top:6px}
+.detour svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--teal);stroke-width:3.5;stroke-dasharray:10 9;stroke-linecap:round;stroke-linejoin:round}
+.detour svg path:nth-child(even){stroke-dasharray:none}
+.detour .refer{position:absolute;top:6px;inset-inline-start:875px;width:580px;margin:0;padding:12px 22px;font-size:25px;box-sizing:border-box}
+.detour .refer b{font-size:30px}
+html.en .detour svg{transform:scaleX(-1)}
 </style>
 
 <div class="viewport" id="vp">
@@ -253,11 +270,11 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
 <section class="slide light">
   <div class="pad">
     <p class="eyebrow" data-a data-en="Primary care">الرعاية الأولية</p>
-    <h2 data-a data-en="&lt;em&gt;Your first point of contact&lt;/em&gt; for health and wellness"><em>نقطة التواصل الأولى</em> لصحتك وعافيتك</h2>
+    <h2 data-a style="font-size:66px" data-en="&lt;em&gt;Your first point of contact&lt;/em&gt; for health and wellness"><em>نقطة التواصل الأولى</em> لصحتك وعافيتك</h2>
     <p class="lead" data-a data-en="Primary care is the foundational level of healthcare: accessible, comprehensive and continuous medical support for individuals and families.">الرعاية الأولية هي المستوى الأساسي للرعاية الصحية: دعم طبي متاح وشامل ومستمر للأفراد والعائلات.</p>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:70px">
-      <div class="card" data-a><span class="bignum num">01</span><h3 data-en="Preventive care">الرعاية الوقائية</h3><p data-en="Routine check-ups, screenings and proactive health monitoring to catch issues before they start.">فحوصات دورية وكشف مبكر ومتابعة صحية استباقية لاكتشاف المشكلات قبل بدايتها.</p></div>
-      <div class="card" data-a><span class="bignum num">02</span><h3 data-en="Comprehensive treatment">علاج شامل</h3><p data-en="Diagnosis and treatment of acute illnesses and everyday health concerns.">تشخيص وعلاج الأمراض الحادة والمشكلات الصحية اليومية.</p></div>
+      <div class="card" data-a><span class="bignum num">01</span><h3 data-en="Comprehensive treatment">علاج شامل</h3><p data-en="Diagnosis and treatment of acute illnesses and everyday health concerns.">تشخيص وعلاج الأمراض الحادة والمشكلات الصحية اليومية.</p></div>
+      <div class="card" data-a><span class="bignum num">02</span><h3 data-en="Preventive care">الرعاية الوقائية</h3><p data-en="Routine check-ups, screenings and proactive health monitoring to catch issues before they start.">فحوصات دورية وكشف مبكر ومتابعة صحية استباقية لاكتشاف المشكلات قبل بدايتها.</p></div>
       <div class="card" data-a><span class="bignum num">03</span><h3 data-en="Chronic disease management">إدارة الأمراض المزمنة</h3><p data-en="Ongoing care plans for long-term conditions that protect quality of life and prevent complications.">خطط رعاية مستمرة للحالات طويلة الأمد تحمي جودة الحياة وتمنع المضاعفات.</p></div>
     </div>
   </div>
@@ -284,13 +301,12 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
 <section class="slide light">
   <div class="pad">
     <p class="eyebrow" data-a data-en="The hidden cost of a doctor visit">التكلفة الخفية لزيارة الطبيب</p>
-    <h2 data-a style="font-size:66px;max-width:1500px" data-en="A routine visit takes about &lt;em&gt;two hours&lt;/em&gt;. Only 20 minutes of it is with the doctor.">الزيارة العادية تأخذ نحو <em>ساعتين</em>، منها 20 دقيقة فقط مع الطبيب.</h2>
+    <h2 data-a style="font-size:66px;max-width:1500px" data-en="In Amman traffic, the trip takes &lt;em&gt;at least an hour&lt;/em&gt;. The doctor takes ten minutes.">في زحمة عمّان، المشوار <em>ساعة على الأقل</em>، والطبيب عشر دقائق.</h2>
     <div class="stats" style="grid-template-columns:repeat(3,1fr);margin-top:64px">
-      <div class="stat" data-a><div class="v">121</div><div class="k" data-en="minutes per visit on average">دقيقة لكل زيارة في المتوسط</div><p class="sub" data-en="Travel, waiting and paperwork included">بين الطريق والانتظار والمعاملات</p></div>
-      <div class="stat" data-a><div class="v">37</div><div class="k" data-en="minutes of that is travel">دقيقة منها على الطريق</div><p class="sub" data-en="That is inside a city. Outside it, the trip is much longer">هذا داخل المدينة، وخارجها يطول المشوار أكثر</p></div>
-      <div class="stat hero" data-a><div class="v">~20</div><div class="k" data-en="minutes with the doctor">دقيقة مع الطبيب</div><p class="sub" data-en="The rest is waiting rooms and queues">والباقي في غرف الانتظار والطوابير</p></div>
+      <div class="stat" data-a><div class="v">60+</div><div class="k" data-en="minutes on the road, there and back">دقيقة على الطريق ذهاباً وإياباً</div><p class="sub" data-en="In Amman traffic, and that is the minimum">في زحمة عمّان، وهذا أقل تقدير</p></div>
+      <div class="stat" data-a><div class="v">10</div><div class="k" data-en="minutes with the doctor">دقائق مع الطبيب</div><p class="sub" data-en="The only part you actually came for">وهي كل ما جئت من أجله</p></div>
+      <div class="stat hero" data-a><div class="v">0</div><div class="k" data-en="minutes on the road with Tadawa">دقيقة على الطريق مع تداوىٰ</div><p class="sub" data-en="A video consultation starts where you are, at work or at home">الاستشارة بالفيديو تبدأ من مكانك، في العمل أو في البيت</p></div>
     </div>
-    <p class="src" data-a data-en="Source: Ray et al., Opportunity Costs of Ambulatory Medical Care in the United States, American Journal of Managed Care 21(8), 2015">المصدر: <span class="lat">Ray et al., American Journal of Managed Care 21(8), 2015</span> · دراسة أمريكية</p>
   </div>
   <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">09</span></div>
 </section>
@@ -356,7 +372,7 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
       <div class="how" data-a><span class="dot num">4</span><h3 data-en="Get what you need">احصل على ما تحتاجه</h3><p data-en="Prescription, sick leave, lab request.">وصفة طبية، إجازة مرضية، طلب فحوصات.</p></div>
       <div class="how" data-a><span class="dot num">5</span><h3 data-en="Follow up">المتابعة</h3><p data-en="Your care plan and records stay in the app.">خطة الرعاية والسجلات تبقى في التطبيق.</p></div>
     </div>
-    <div class="refer" data-a><b data-en="Specialist referral">التحويل إلى طبيب مختص</b><span data-en="When needed, then the patient returns to the family doctor for follow-up">عند الحاجة، ثم يعود المريض إلى طبيب الأسرة للمتابعة</span></div>
+    <div class="detour" data-a><svg viewBox="0 0 1664 120" aria-hidden="true"><path d="M832 4 V60 H802"/><path d="M814 49 L800 60 L814 71"/><path d="M200 60 H166 V12"/><path d="M155 26 L166 10 L177 26"/></svg><div class="refer"><b data-en="Specialist referral">التحويل إلى طبيب مختص</b><span data-en="Only when needed, then back to follow-up">عند الحاجة فقط، ثم العودة إلى المتابعة</span></div></div>
     <div class="tip" data-a style="margin-top:22px" data-en="&lt;i data-i=&quot;home&quot;&gt;&lt;/i&gt;Need to be seen in person? Book a clinic visit or a home visit from the same app."><i data-i="home"></i>تحتاج إلى زيارة حضورية؟ احجز زيارة عيادة أو زيارة منزلية من التطبيق نفسه.</div>
   </div>
   <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">13</span></div>
@@ -392,20 +408,38 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
   <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">15</span></div>
 </section>
 
-<!-- How managers can help -->
+<!-- Company benefits -->
 <section class="slide light">
-  <div class="pad">
-    <p class="eyebrow" data-a data-en="How you can help">دوركم</p>
-    <h2 data-a data-en="Your support &lt;em&gt;makes the difference&lt;/em&gt;">دعمكم <em>يصنع الفرق</em></h2>
-    <p class="lead" data-a data-en="Teams follow their managers. Four things from each manager decide how fast this works.">الفريق يقتدي بمديره. أربعة أمور من كل مدير تحدد سرعة نجاح التجربة.</p>
-    <div class="c4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:60px">
-      <div class="card" data-a><span class="bignum num">01</span><h3 data-en="Share the message">انقل الرسالة</h3><p data-en="Tell your team Tadawa is now their first stop for health.">أخبر فريقك أن تداوىٰ صارت محطتهم الأولى في كل ما يخص صحتهم.</p></div>
-      <div class="card" data-a><span class="bignum num">02</span><h3 data-en="Encourage registration">شجّع على التسجيل</h3><p data-en="Give a few minutes in your next briefing for everyone to sign up.">خصص دقائق في اجتماعك القادم ليسجّل الجميع.</p></div>
-      <div class="card" data-a><span class="bignum num">03</span><h3 data-en="Send people to the sessions">أرسل فريقك إلى الجلسات</h3><p data-en="Make sure every shift can join a short orientation.">احرص على أن تحضر كل مناوبة جلسة تعريفية قصيرة.</p></div>
-      <div class="card" data-a><span class="bignum num">04</span><h3 data-en="Tell us early">أخبرنا مبكراً</h3><p data-en="Pass on questions and concerns, so we can fix them fast.">انقل إلينا الأسئلة والملاحظات أولاً بأول لنعالجها سريعاً.</p></div>
+  <div class="pad" style="padding-top:84px">
+    <p class="eyebrow" data-a data-en="What the company gains">ما الذي تكسبه الشركة</p>
+    <h2 data-a style="font-size:60px" data-en="Organised primary care, &lt;em&gt;and insurance that costs less&lt;/em&gt;">رعاية أولية منظّمة، <em>وتأمين أقل كلفة</em></h2>
+    <div class="c4 c6" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px">
+      <div class="card hero" data-a><div class="icbox"><i data-i="bars"></i></div><h3 data-en="A lower loss ratio">نسبة خسارة أقل</h3><p data-en="When most cases are resolved by the family doctor, unnecessary claims drop, and so does the loss ratio on the company policy.">حين تُحل معظم الحالات عند طبيب الأسرة تقل المطالبات غير الضرورية، فتنخفض نسبة الخسارة في بوليصة الشركة.</p></div>
+      <div class="card" data-a><div class="icbox"><i data-i="shield"></i></div><h3 data-en="Better renewal terms">تجديد بشروط أفضل</h3><p data-en="A lower loss ratio puts the company in a stronger position at renewal: a better price, or wider benefits for employees.">نسبة خسارة أقل تمنح الشركة موقفاً أقوى عند التجديد: سعر أفضل أو منافع أوسع للموظفين.</p></div>
+      <div class="card" data-a><div class="icbox"><i data-i="check"></i></div><h3 data-en="Referrals where they belong">تحويلات في مكانها</h3><p data-en="Fewer avoidable emergency and specialist visits, and a referral to the right specialist when one is needed.">زيارات أقل للطوارئ والمختصين دون داعٍ، وتحويل إلى المختص المناسب حين يلزم.</p></div>
+      <div class="card" data-a><div class="icbox"><i data-i="clock"></i></div><h3 data-en="Less absence, more productivity">غياب أقل وإنتاجية أعلى</h3><p data-en="A consultation takes minutes from the workplace, and sick leave is issued after a real consultation.">الاستشارة تتم في دقائق من مكان العمل، والإجازة المرضية تصدر بعد استشارة طبية فعلية.</p></div>
+      <div class="card" data-a><div class="icbox"><i data-i="activity"></i></div><h3 data-en="Prevention and chronic care">وقاية ومتابعة للأمراض المزمنة</h3><p data-en="Early detection and regular follow-up prevent complications that are costly for the employee and the company.">الكشف المبكر والمتابعة المنتظمة يمنعان مضاعفات مكلفة على الموظف والشركة.</p></div>
+      <div class="card" data-a><div class="icbox"><i data-i="home"></i></div><h3 data-en="More satisfied employees">موظفون أكثر رضا</h3><p data-en="A doctor available around the clock for employees and their families is a benefit they feel every day.">طبيب متاح للموظف وعائلته على مدار الساعة منفعة يلمسها كل يوم، وتعزز ارتباطه بالشركة.</p></div>
     </div>
   </div>
   <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">16</span></div>
+</section>
+
+
+<!-- How managers can help -->
+<section class="slide light">
+  <div class="pad">
+    <p class="eyebrow" data-a data-en="Your role">دوركم</p>
+    <h2 data-a style="font-size:64px" data-en="Encourage your teams &lt;em&gt;to make use of Tadawa&lt;/em&gt;">شجّعوا فرقكم <em>على الاستفادة من تداوىٰ</em></h2>
+    <p class="lead" data-a data-en="We would value your support in introducing your teams to our primary healthcare services, so every employee and their family can benefit.">نقدّر دعمكم في تعريف فرقكم بخدمات الرعاية الأولية التي نقدّمها، ليستفيد منها كل موظف وعائلته.</p>
+    <div class="c4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:60px">
+      <div class="card" data-a><span class="bignum num">01</span><h3 data-en="Introduce the service">عرّفوا بالخدمة</h3><p data-en="Let your teams know a family doctor is available to them and their families around the clock.">أطلعوا فرقكم على أن طبيب الأسرة متاح لهم ولعائلاتهم على مدار الساعة.</p></div>
+      <div class="card" data-a><span class="bignum num">02</span><h3 data-en="Encourage using the app">شجّعوا على استخدام التطبيق</h3><p data-en="Invite your teams to download the app and register. It is their way in to all our services.">ادعوا فرقكم إلى تحميل التطبيق والتسجيل فيه، فهو مدخلهم إلى خدماتنا كلها.</p></div>
+      <div class="card" data-a><span class="bignum num">03</span><h3 data-en="Primary care as the first choice">الرعاية الأولية خيارهم الأول</h3><p data-en="Seeing a family doctor first saves time and effort, with a specialist referral when it is needed.">البدء بطبيب الأسرة يوفّر على الموظف الوقت والجهد، ويوجّهه إلى المختص عند الحاجة.</p></div>
+      <div class="card" data-a><span class="bignum num">04</span><h3 data-en="Share your feedback">شاركونا ملاحظاتكم</h3><p data-en="We welcome your teams' questions and suggestions, so we can keep improving the service.">يسعدنا سماع أسئلة فرقكم واقتراحاتها لنطوّر الخدمة باستمرار.</p></div>
+    </div>
+  </div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">17</span></div>
 </section>
 
 <!-- 14 Guide cover -->
@@ -437,23 +471,23 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
     </div>
     <div style="display:grid;place-items:center" data-a data-float><div data-tilt class="phone noisland" style="width:370px"><img src="img/home.jpg" alt="الشاشة الرئيسية لتطبيق تداوىٰ" data-en-alt="Tadawa app home screen"></div></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">18</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">19</span></div>
 </section>
 
 <!-- Getting started -->
 <section class="slide light">
   <div class="pad">
-    <p class="eyebrow" data-a data-en="Getting started">البداية</p>
-    <h2 data-a data-en="Four steps &lt;em&gt;to your family doctor&lt;/em&gt;">أربع خطوات <em>تصلك بطبيب أسرتك</em></h2>
+    <p class="eyebrow" data-a data-en="Benefit from the app">استفد من التطبيق</p>
+    <h2 data-a data-en="Use the app &lt;em&gt;and benefit from its services&lt;/em&gt;">استخدم التطبيق <em>واستفد من خدماته</em></h2>
     <div class="sgrid big" style="grid-template-columns:repeat(4,1fr);margin-top:90px">
       <div class="scard" data-a><span class="n num">1</span><h3 data-en="Download">حمّل التطبيق</h3><p data-en="Get the Tadawa app from the App Store or Google Play.">نزّل تطبيق تداوىٰ من <span class="lat">App Store</span> أو <span class="lat">Google Play</span>.</p></div>
       <div class="scard" data-a><span class="n num">2</span><h3 data-en="Register">سجّل</h3><p data-en="Create your account in the app.">أنشئ حسابك في التطبيق.</p></div>
       <div class="scard" data-a><span class="n num">3</span><h3 data-en="Add your insurance">أضف تأمينك</h3><p data-en="Enter your insurance details so your services are activated.">أدخل بيانات تأمينك لتتفعّل خدماتك.</p></div>
       <div class="scard hl" data-a><span class="n num">4</span><h3 data-en="Tap Treat Me Now">اضغط عالجني الآن</h3><p data-en="See a family doctor whenever you need one.">وقابل طبيب أسرة متى احتجت.</p></div>
     </div>
-    <div class="tip" data-a style="margin-top:60px" data-en="&lt;i data-i=&quot;bulb&quot;&gt;&lt;/i&gt;The next slides walk through each step, with a short video for each one."><i data-i="bulb"></i>الشرائح التالية تشرح كل خطوة بالتفصيل، مع فيديو قصير لكل واحدة.</div>
+    <div class="tip" data-a style="margin-top:60px" data-en="&lt;i data-i=&quot;bulb&quot;&gt;&lt;/i&gt;The next slides walk through each step on screens from the app."><i data-i="bulb"></i>الشرائح التالية تشرح كل خطوة على شاشات من التطبيق نفسه.</div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">19</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">20</span></div>
 </section>
 
 <!-- 15 Download the app -->
@@ -472,7 +506,7 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
     </div>
     <div class="media" data-a><div class="qr dl"><img src="img/qr.png" alt="رمز QR لتحميل تطبيق تداوىٰ" data-en-alt="QR code to download the Tadawa app"><b data-en="Download the Tadawa app">حمّل تطبيق تداوىٰ</b><span class="lat">App Store · Google Play</span></div></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">20</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">21</span></div>
 </section>
 
 <!-- 16 Create account -->
@@ -490,9 +524,9 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
         <div class="scard hl" data-a><span class="n num">6</span><h3 data-en="Verify">التحقق</h3><p data-en="Enter the verification code sent on WhatsApp.">أدخل رمز التحقق المرسل عبر واتساب.</p></div>
       </div>
     </div>
-    <a class="vid" data-tilt data-a href="https://drive.google.com/file/d/1hnQ_3Z8DfuFQHLu7ROpCwIiPVPcYumMI/view" target="_blank" rel="noopener"><img src="img/vid1.jpg" alt="لقطة من فيديو إنشاء حساب" data-en-alt="Still from the create an account video"><span class="play"><i data-i="play"></i></span><span class="cap" data-en="Watch the tutorial&lt;span class=&quot;dur&quot;&gt;0:41&lt;/span&gt;">شاهد الشرح<span class="dur">0:41</span></span></a>
+    <div class="mshot" data-a><img src="img/mark-signup.jpg" alt="شاشة إنشاء حساب جديد مع تحديد حقلي الهاتف والرقم الوطني" data-en-alt="Create account screen with the phone and national ID fields marked"><span class="mk" style="left:8%;top:41.5%;width:84%;height:23%"><b class="num">3</b></span></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">21</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">22</span></div>
 </section>
 
 <!-- 26 Insurance -->
@@ -509,9 +543,9 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
       </div>
       <div class="tip" data-a data-en="&lt;i data-i=&quot;search&quot;&gt;&lt;/i&gt;When booking, turn on the insurance option and the app shows only the doctors your insurance covers."><i data-i="search"></i>عند الحجز، فعّل خيار التأمين ليعرض التطبيق الأطباء المشمولين بتأمينك فقط.</div>
     </div>
-    <a class="vid" data-tilt data-a href="https://drive.google.com/file/d/1aiqVf7-JOlD-dp-fuXXQEzPzVGSmMbvR/view" target="_blank" rel="noopener"><img src="img/thumb-insurance.jpg" alt="شاشة بيانات التأمين في الإعدادات" data-en-alt="Insurance details screen in Settings"><span class="play"><i data-i="play"></i></span><span class="cap" data-en="Watch the tutorial&lt;span class=&quot;dur&quot;&gt;0:16&lt;/span&gt;">شاهد الشرح<span class="dur">0:16</span></span></a>
+    <div class="mshot" data-a><img src="img/mark-insurance.jpg" alt="شاشة التأمين مع تحديد اسم الشركة ورقم البطاقة وتاريخ الانتهاء" data-en-alt="Insurance screen with company, card number and expiry date marked"><span class="mk" style="left:3%;top:19.5%;width:66%;height:32.5%"></span></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">22</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">23</span></div>
 </section>
 
 <!-- 17 Family -->
@@ -528,9 +562,9 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
       </div>
       <div class="tip" data-a data-en="&lt;i data-i=&quot;bulb&quot;&gt;&lt;/i&gt;No phone number needed. A sub-account links automatically to the main account&#x27;s phone number."><i data-i="bulb"></i>لا حاجة لرقم هاتف. يرتبط الحساب الفرعي تلقائياً برقم هاتف الحساب الرئيسي.</div>
     </div>
-    <a class="vid" data-tilt data-a href="https://drive.google.com/file/d/1e3LD-oS25C5jE2hj_1iFSqB-TL6CQakS/view" target="_blank" rel="noopener"><img src="img/thumb-family.jpg" alt="شاشة إضافة فرد جديد من العائلة" data-en-alt="Add new family member screen"><span class="play"><i data-i="play"></i></span><span class="cap" data-en="Watch the tutorial&lt;span class=&quot;dur&quot;&gt;0:41&lt;/span&gt;">شاهد الشرح<span class="dur">0:41</span></span></a>
+    <div class="mshot" data-a><img src="img/mark-family.jpg" alt="شاشة إضافة فرد جديد مع تحديد حقول الاسم" data-en-alt="Add new member screen with the name fields marked"><span class="mk" style="left:3%;top:37.5%;width:94%;height:53%"><b class="num">3</b></span></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">23</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">24</span></div>
 </section>
 
 <!-- 15 Home tour -->
@@ -567,7 +601,7 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
       <div class="tc hl" data-a data-hot="9"><span class="tn num">9</span><div><b data-en="My Health tab">تبويب صحتي</b><span data-en="Appointments, medications and vitals">المواعيد والأدوية والمؤشرات الحيوية</span></div></div>
     </div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">24</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">25</span></div>
 </section>
 
 <!-- 18 Treat me -->
@@ -584,9 +618,9 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
       </div>
       <div class="tip" data-a data-en="&lt;i data-i=&quot;bulb&quot;&gt;&lt;/i&gt;Doctor didn&#x27;t join? Try calling again. The patient is fully compensated with a replacement visit."><i data-i="bulb"></i>لم ينضم الطبيب؟ حاول الاتصال مرة أخرى. يُعوَّض المريض بالكامل بزيارة بديلة.</div>
     </div>
-    <a class="vid" data-tilt data-a href="https://drive.google.com/file/d/1JD2AR2Jp9QgbRxMFa0i5GnlrHL20nu_o/view" target="_blank" rel="noopener"><img src="img/thumb-treat.jpg" alt="شاشة عالجني الآن قبل بدء الاستشارة" data-en-alt="Treat Me Now screen before the consultation starts"><span class="play"><i data-i="play"></i></span><span class="cap" data-en="Watch the tutorial&lt;span class=&quot;dur&quot;&gt;0:32&lt;/span&gt;">شاهد الشرح<span class="dur">0:32</span></span></a>
+    <div class="mshot" data-a><img src="img/mark-treat.jpg" alt="شاشة عالجني الآن مع تحديد زر المتابعة" data-en-alt="Treat Me Now screen with the Continue button marked"><span class="mk" style="left:3%;top:86%;width:94%;height:9.5%"><b class="num">2</b></span></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">25</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">26</span></div>
 </section>
 
 <!-- 19 Remote consult -->
@@ -603,9 +637,9 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
       </div>
       <div class="tip" data-a data-en="&lt;i data-i=&quot;bulb&quot;&gt;&lt;/i&gt;Best for non-urgent needs, routine check-ups and follow-ups. No travel, no waiting room."><i data-i="bulb"></i>الأنسب للاحتياجات غير الطارئة والفحوصات الدورية والمتابعات. لا تنقّل ولا غرفة انتظار.</div>
     </div>
-    <a class="vid" data-tilt data-a href="https://drive.google.com/file/d/12us4YE80VFDCmiVJliXvf1xfXKWeHGHv/view" target="_blank" rel="noopener"><img src="img/shot-remote.jpg" alt="حجز موعد: اختيار الطبيب والتاريخ والوقت" data-en-alt="Booking an appointment: choosing the doctor, date and time"><span class="play"><i data-i="play"></i></span><span class="cap" data-en="How to book&lt;span class=&quot;dur&quot;&gt;0:30&lt;/span&gt;">طريقة الحجز<span class="dur">0:30</span></span></a>
+    <div class="mshot" data-a><img src="img/mark-remote.jpg" alt="شاشة اختيار الطبيب مع تحديد التاريخ وزر الذهاب إلى المواعيد" data-en-alt="Choose a doctor screen with the date and the Go to Appointments button marked"><span class="mk" style="left:3%;top:64%;width:94%;height:9%"><b class="num">2</b></span><span class="mk" style="left:3%;top:21.5%;width:94%;height:7.5%"><b class="num">3</b></span></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">26</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">27</span></div>
 </section>
 
 <!-- 20 Clinic visit -->
@@ -622,99 +656,27 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
       </div>
       <div class="tip" data-a data-en="&lt;i data-i=&quot;bulb&quot;&gt;&lt;/i&gt;Plans changed? Cancel or reschedule free of charge up to two hours before the visit."><i data-i="bulb"></i>تغيّرت خططك؟ ألغِ الموعد أو غيّره مجاناً قبل الزيارة بساعتين على الأقل.</div>
     </div>
-    <div class="vid shot" data-tilt data-a><img src="img/shot-clinic.jpg" alt="شاشة حجز زيارة العيادة: اختيار التاريخ والوقت" data-en-alt="Clinic visit booking screen: choosing the date and time"><span class="cap"><span data-en="Step 3: pick the date and time">الخطوة 3: اختر التاريخ والوقت</span></span></div>
-  </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">27</span></div>
-</section>
-
-<!-- 21 Tadawa tab -->
-<section class="slide light">
-  <div class="split" style="grid-template-columns:1fr 470px">
-    <div class="txt">
-      <p class="eyebrow" data-a data-en="My Tadawa tab">تبويب تداوىٰ</p>
-      <h2 data-a data-en="Reports and prescriptions, &lt;em&gt;after every visit&lt;/em&gt;">التقارير والوصفات، <em>بعد كل زيارة</em></h2>
-      <div class="steps">
-        <div class="step" data-a data-en="&lt;span class=&quot;n&quot;&gt;1&lt;/span&gt;Tap My Tadawa in the bottom bar"><span class="n">1</span>اضغط تداوىٰ في الشريط السفلي</div>
-        <div class="step" data-a data-en="&lt;span class=&quot;n&quot;&gt;2&lt;/span&gt;Choose the Completed status"><span class="n">2</span>اختر حالة مكتملة</div>
-        <div class="step" data-a data-en="&lt;span class=&quot;n&quot;&gt;3&lt;/span&gt;Choose the doctor you saw"><span class="n">3</span>اختر الطبيب الذي راجعته</div>
-        <div class="step hl" data-a data-en="&lt;span class=&quot;n&quot;&gt;4&lt;/span&gt;Open the consultation to see the report and prescription"><span class="n">4</span>افتح الاستشارة لعرض التقرير والوصفة</div>
-      </div>
-      <div class="tip" data-a data-en="&lt;i data-i=&quot;bulb&quot;&gt;&lt;/i&gt;Another route: My Health, then Test results, then Completed consultations."><i data-i="bulb"></i>طريق آخر: صحتي، ثم نتائج الفحوصات، ثم الاستشارات المكتملة.</div>
-    </div>
-    <div class="vid shot" data-tilt data-a><img src="img/shot-tadawa-tab.jpg" alt="تبويب تداوىٰ: الاستشارات المكتملة" data-en-alt="My Tadawa tab: completed consultations"><span class="cap"><span data-en="Step 2: choose Completed">الخطوة 2: اختر مكتملة</span></span></div>
+    <div class="mshot" data-a><img src="img/mark-clinic.jpg" alt="صفحة الطبيب مع تحديد جدول المواعيد" data-en-alt="Doctor page with the schedule marked"><span class="mk" style="left:2%;top:84%;width:96%;height:15.2%"><b class="num">3</b></span></div>
   </div>
   <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">28</span></div>
 </section>
 
-<!-- 22 Care plan tab -->
+<!-- Rest of the app -->
 <section class="slide light">
-  <div class="split" style="grid-template-columns:1fr 600px">
-    <div class="txt">
-      <p class="eyebrow" data-a data-en="Care Plan tab · your digital health passport">تبويب الخطة الصحية · جواز سفرك الصحي الرقمي</p>
-      <h2 data-a data-en="Your plan, &lt;em&gt;step by step&lt;/em&gt;">خطتك، <em>خطوة بخطوة</em></h2>
-      <div class="steps">
-        <div class="step" data-a data-en="&lt;span class=&quot;n&quot;&gt;1&lt;/span&gt;Tap Care Plan in the bottom bar"><span class="n">1</span>اضغط الخطة الصحية في الشريط السفلي</div>
-        <div class="step" data-a data-en="&lt;span class=&quot;n&quot;&gt;2&lt;/span&gt;See your health plan"><span class="n">2</span>اطّلع على خطتك الصحية</div>
-        <div class="step" data-a data-en="&lt;span class=&quot;n&quot;&gt;3&lt;/span&gt;Follow the recommended care steps"><span class="n">3</span>اتبع خطوات الرعاية الموصى بها</div>
-        <div class="step hl" data-a data-en="&lt;span class=&quot;n&quot;&gt;4&lt;/span&gt;Track your progress with your doctor"><span class="n">4</span>تابع تقدمك مع طبيبك</div>
-      </div>
-      <div class="tip" data-a data-en="&lt;i data-i=&quot;bulb&quot;&gt;&lt;/i&gt;Also in My Health: the care plan sits next to appointments, medications and test results."><i data-i="bulb"></i>موجودة أيضاً في صحتي: خطة الرعاية بجانب المواعيد والأدوية ونتائج الفحوصات.</div>
+  <div class="pad">
+    <p class="eyebrow" data-a data-en="The rest of the app">باقي التطبيق</p>
+    <h2 data-a data-en="Everything after the visit, &lt;em&gt;in one place&lt;/em&gt;">كل ما يلي الزيارة <em>في مكان واحد</em></h2>
+    <p class="lead" data-a data-en="Three tabs in the bottom bar hold your reports, your plan and your full health record.">ثلاثة تبويبات في الشريط السفلي تجمع تقاريرك وخطتك وسجلك الصحي كاملاً.</p>
+    <div class="c4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:60px">
+      <div class="card" data-a><div class="icbox"><i data-i="file"></i></div><h3 data-en="My Tadawa tab">تبويب تداوىٰ</h3><p data-en="Reports and prescriptions after every visit. Choose Completed, then open the consultation.">التقارير والوصفات بعد كل زيارة. اختر «مكتملة» ثم افتح الاستشارة.</p></div>
+      <div class="card" data-a><div class="icbox"><i data-i="check"></i></div><h3 data-en="Care Plan tab">تبويب الخطة الصحية</h3><p data-en="Your health plan step by step, followed up with your doctor.">خطتك الصحية خطوة بخطوة، يتابعها معك طبيبك.</p></div>
+      <div class="card" data-a><div class="icbox"><i data-i="db"></i></div><h3 data-en="My Health tab">تبويب صحتي</h3><p data-en="Appointments, medications with reminders, test results, vaccines and allergies.">المواعيد، والأدوية مع التذكير بمواعيدها، ونتائج الفحوصات، والمطاعيم والحساسية.</p></div>
+      <div class="card hero" data-a><div class="icbox"><i data-i="activity"></i></div><h3 data-en="Vitals">المؤشرات الحيوية</h3><p data-en="Inside My Health. Update eight measurements so your doctor sees the trend, not a single reading.">داخل «صحتي». حدّث ثمانية قياسات ليرى طبيبك الاتجاه لا قراءة واحدة.</p></div>
     </div>
-    <div class="poster" data-a><img src="img/poster-careplan.jpg" alt="أين أجد خطة الرعاية الخاصة بي داخل تطبيق تداوىٰ" data-en-alt="Where to find my care plan in the Tadawa app"></div>
   </div>
   <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">29</span></div>
 </section>
 
-<!-- 23 My health -->
-<section class="slide light">
-  <div class="split" style="grid-template-columns:1fr 440px">
-    <div class="txt">
-      <p class="eyebrow" data-a data-en="My Health tab">تبويب صحتي</p>
-      <h2 data-a data-en="Your health record, &lt;em&gt;one tap away&lt;/em&gt;">سجلك الصحي، <em>بضغطة واحدة</em></h2>
-      <div class="sgrid" style="margin-top:30px">
-        <div class="scard hl" data-a><span class="n num">1</span><h3 data-en="Open My Health">افتح صحتي</h3><p data-en="Tap My Health, the last tab in the bottom bar.">اضغط صحتي، آخر تبويب في الشريط السفلي.</p></div>
-        <div class="scard" data-a><span class="n num">2</span><h3 data-en="Appointments">المواعيد</h3><p data-en="Completed, cancelled and upcoming visits.">الزيارات المكتملة والملغاة والقادمة.</p></div>
-        <div class="scard" data-a><span class="n num">3</span><h3 data-en="Medications">الأدوية</h3><p data-en="Past and current prescriptions. Turn on reminders.">الوصفات السابقة والحالية. فعّل التذكيرات.</p></div>
-        <div class="scard" data-a><span class="n num">4</span><h3 data-en="Test results">نتائج الفحوصات</h3><p data-en="All lab and diagnostic results in one place.">جميع نتائج المختبر والتشخيص في مكان واحد.</p></div>
-        <div class="scard" data-a><span class="n num">5</span><h3 data-en="Vaccines and allergies">المطاعيم والحساسية</h3><p data-en="Your vaccination record and every allergy on file.">سجل المطاعيم الكامل وكل حساسية مسجلة.</p></div>
-        <div class="scard" data-a><span class="n num">6</span><h3 data-en="Vitals">المؤشرات الحيوية</h3><p data-en="Update and track eight measurements.">حدّث وتابع ثمانية قياسات.</p></div>
-      </div>
-    </div>
-    <a class="vid" data-tilt data-a href="https://drive.google.com/file/d/1B2BD874ryJAN4H2ZbqM3THHpYfALqRJC/view" target="_blank" rel="noopener"><img src="img/shot-myhealth.jpg" alt="تبويب صحتي في تطبيق تداوىٰ" data-en-alt="My Health tab in the Tadawa app"><span class="play"><i data-i="play"></i></span><span class="cap" data-en="Where to find my appointments&lt;span class=&quot;dur&quot;&gt;0:20&lt;/span&gt;">أين أجد مواعيدي<span class="dur">0:20</span></span></a>
-  </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">30</span></div>
-</section>
-
-<!-- 24 Vitals -->
-<section class="slide light">
-  <div class="split" style="grid-template-columns:1fr 440px">
-    <div class="txt">
-      <p class="eyebrow" data-a data-en="Vitals">المؤشرات الحيوية</p>
-      <h2 data-a data-en="Your health &lt;em&gt;is not one number&lt;/em&gt;">صحتك <em>ليست رقماً واحداً</em></h2>
-      <p class="lead" data-a data-en="My Health, then Vitals. Patients update and track eight measurements so their doctor sees the trend, not a snapshot.">صحتي، ثم المؤشرات الحيوية. يحدّث المرضى ثمانية قياسات ويتابعونها ليرى طبيبهم الاتجاه وليس لقطة واحدة.</p>
-      <div class="vitals">
-        <span data-a data-en="Height">الطول</span><span data-a data-en="Weight">الوزن</span><span data-a data-en="Temperature">الحرارة</span><span data-a data-en="Heart rate">نبض القلب</span>
-        <span data-a data-en="Blood pressure">ضغط الدم</span><span data-a data-en="Oxygen saturation">نسبة الأكسجين</span><span data-a data-en="Respiratory rate">معدل التنفس</span><span data-a data-en="Blood glucose">سكر الدم</span>
-      </div>
-      <div class="tip" data-a data-en="&lt;i data-i=&quot;bars&quot;&gt;&lt;/i&gt;Update your vitals regularly to keep your health record current and catch changes early."><i data-i="bars"></i>حدّث مؤشراتك الحيوية بانتظام ليبقى سجلك الصحي محدّثاً وتُكتشف التغيرات مبكراً.</div>
-    </div>
-    <a class="vid" data-tilt data-a href="https://drive.google.com/file/d/1vFGrMpAOO_IrmSFRG_hYapjMbq8Km8Pq/view" target="_blank" rel="noopener"><img src="img/shot-vitals.jpg" alt="شاشة المؤشرات الحيوية" data-en-alt="Vitals screen"><span class="play"><i data-i="play"></i></span><span class="cap" data-en="Watch the tutorial&lt;span class=&quot;dur&quot;&gt;0:31&lt;/span&gt;">شاهد الشرح<span class="dur">0:31</span></span></a>
-  </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">31</span></div>
-</section>
-
-<!-- 29 Meds and labs -->
-<section class="slide light">
-  <div class="pad">
-    <p class="eyebrow" data-a data-en="Daily use">الاستخدام اليومي</p>
-    <h2 data-a data-en="Medications, &lt;em&gt;labs and imaging&lt;/em&gt;">الأدوية، <em>المختبر والأشعة</em></h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:64px">
-      <div class="card daily" data-a><img src="img/poster-meds.jpg" alt="أين أجد أدويتي داخل تطبيق تداوىٰ" data-en-alt="Where to find my medications in the Tadawa app"><div><div class="icbox"><i data-i="pill"></i></div><h3 data-en="Medications">الأدوية</h3><p data-en="Full history of past and current prescriptions in My Health.">السجل الكامل للوصفات السابقة والحالية في صحتي.</p><span class="pill" data-en="Turn on notifications for dose reminders">فعّل الإشعارات لتذكيرك بمواعيد الجرعات</span></div></div>
-      <div class="card daily" data-a><img src="img/poster-lab.jpg" alt="نتائج فحوصاتك دائماً بين يديك" data-en-alt="Your test results, always at hand"><div><div class="icbox"><i data-i="search"></i></div><h3 data-en="Labs and imaging">المختبر والأشعة</h3><p data-en="All lab and diagnostic results in one place, under My Health, Test results.">جميع نتائج المختبر والتشخيص في مكان واحد، ضمن صحتي، نتائج الفحوصات.</p><span class="pill" data-en="Your doctor walks you through the results">يشرح لك طبيبك النتائج</span></div></div>
-    </div>
-  </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">32</span></div>
-</section>
 
 <!-- Questions -->
 <section class="slide brand">
@@ -723,7 +685,7 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
     <h1 data-a style="font-size:190px;line-height:1.2;font-weight:700" data-en="Questions?">أسئلة؟</h1>
     <p data-a style="margin:36px 0 0;font-size:40px;line-height:1.6;color:var(--on-brand-muted)" data-en="We&#x27;re happy to answer all your questions">نسعد بالإجابة على جميع استفساراتكم</p>
   </div>
-  <div class="foot"><span></span><span class="pg">33</span></div>
+  <div class="foot"><span></span><span class="pg">30</span></div>
 </section>
 
 <!-- 30 Close -->
@@ -749,7 +711,7 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
   <button id="lang" title="English" aria-label="Switch to English" data-en-title="العربية" data-en-aria-label="التبديل إلى العربية"><span class="lg" data-en="ع">EN</span></button>
   <button id="fs" title="ملء الشاشة" aria-label="ملء الشاشة" data-en-title="Full screen" data-en-aria-label="Full screen"><i data-i="max"></i></button>
   <button id="next" title="التالية" aria-label="الشريحة التالية" data-en-title="Previous" data-en-aria-label="Previous slide"><i data-i="left"></i></button>
-  <span class="count" id="count">1 / 34</span>
+  <span class="count" id="count">1 / 31</span>
   <button id="prev" title="السابقة" aria-label="الشريحة السابقة" data-en-title="Next" data-en-aria-label="Next slide"><i data-i="right"></i></button>
 </nav>
 
