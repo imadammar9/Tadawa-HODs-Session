@@ -144,7 +144,7 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
 .mshot{align-self:start;aspect-ratio:720/1226;position:relative;border-radius:40px;overflow:hidden;direction:ltr;background:#fff;box-shadow:0 30px 70px rgba(17,94,109,.3),0 8px 20px rgba(0,0,0,.16)}
 .mshot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .mk{position:absolute;border:5px solid #E8563F;border-radius:18px;box-shadow:0 0 0 4px rgba(255,255,255,.9)}
-.mk b{position:absolute;top:-26px;left:-14px;width:52px;height:52px;border-radius:50%;background:#E8563F;color:#fff;border:3px solid #fff;display:grid;place-items:center;font-size:26px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mk b{position:absolute;top:-28px;left:50%;margin-left:-24px;width:48px;height:48px;border-radius:50%;background:#E8563F;color:#fff;border:3px solid #fff;display:grid;place-items:center;font-size:26px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .c6 .card{padding:20px 30px}
 .c6 .icbox{width:52px;height:52px;border-radius:14px;font-size:28px;margin-bottom:10px}
 .c6 .card h3{font-size:30px}
@@ -638,7 +638,7 @@ html.en .detour svg{transform:scaleX(-1)}
       </div>
       <div class="tip" data-a data-en="&lt;i data-i=&quot;bulb&quot;&gt;&lt;/i&gt;Best for non-urgent needs, routine check-ups and follow-ups. No travel, no waiting room."><i data-i="bulb"></i>الأنسب للاحتياجات غير الطارئة والفحوصات الدورية والمتابعات. لا تنقّل ولا غرفة انتظار.</div>
     </div>
-    <div class="mshot" data-a><img src="img/mark-remote.jpg" alt="شاشة اختيار الطبيب مع تحديد التاريخ وزر الذهاب إلى المواعيد" data-en-alt="Choose a doctor screen with the date and the Go to Appointments button marked"><span class="mk" style="left:3%;top:64%;width:94%;height:9%"><b class="num">2</b></span><span class="mk" style="left:3%;top:21.5%;width:94%;height:7.5%"><b class="num">3</b></span></div>
+    <div class="mshot" data-a><img src="img/mark-remote.jpg" alt="شاشة اختيار الطبيب مع تحديد التاريخ وزر الذهاب إلى المواعيد" data-en-alt="Choose a doctor screen with the date and the Go to Appointments button marked"><span class="mk" style="left:3%;top:64%;width:94%;height:9%"><b class="num">2</b></span><span class="mk" style="left:3%;top:21.5%;width:94%;height:7.5%"><b class="num" style="left:12%">3</b></span></div>
   </div>
   <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">27</span></div>
 </section>
@@ -657,7 +657,7 @@ html.en .detour svg{transform:scaleX(-1)}
       </div>
       <div class="tip" data-a data-en="&lt;i data-i=&quot;bulb&quot;&gt;&lt;/i&gt;Plans changed? Cancel or reschedule free of charge up to two hours before the visit."><i data-i="bulb"></i>تغيّرت خططك؟ ألغِ الموعد أو غيّره مجاناً قبل الزيارة بساعتين على الأقل.</div>
     </div>
-    <div class="mshot" data-a><img src="img/mark-clinic.jpg" alt="صفحة الطبيب مع تحديد جدول المواعيد" data-en-alt="Doctor page with the schedule marked"><span class="mk" style="left:2%;top:84%;width:96%;height:15.2%"><b class="num">3</b></span></div>
+    <div class="mshot" data-a><img src="img/mark-clinic.jpg" alt="صفحة الطبيب مع تحديد جدول المواعيد" data-en-alt="Doctor page with the schedule marked"><span class="mk" style="left:2%;top:84%;width:96%;height:15.2%"><b class="num" style="left:40%">3</b></span></div>
   </div>
   <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">28</span></div>
 </section>
@@ -883,7 +883,7 @@ html.en .detour svg{transform:scaleX(-1)}
 .stat .sub{font-size:26px;line-height:1.6;margin:10px 0 0;color:var(--ink-400)}
 .stat.hero .sub{color:var(--on-brand-muted)}
 .src{font-size:22px;line-height:1.6;color:var(--ink-400);margin:34px 0 0}
-.dark .src{color:rgba(255,255,255,.5)}
+.dark .src{color:rgba(255,255,255,.66)}
 .tip.warn{background:var(--danger-bg);color:#8e2f29;border:1.5px solid var(--danger-line)}
 .tip.warn .ic{color:var(--danger)}
 .who{display:inline-block;font-size:24px;font-weight:700;color:var(--teal-deep);background:var(--teal-50);padding:8px 20px;border-radius:999px;margin-bottom:26px}
@@ -1156,8 +1156,21 @@ html.en .sgrid.big .scard p{font-size:27px}
     trHtml.forEach(function(el){el.innerHTML=en?el.dataset.en:el._ar; icons(el)});
     trAttr.forEach(function(t){t[0].setAttribute(t[1],en?t[3]:t[2])});
     mirrorHB(en);
+    fitText();
     if(!quiet&&cur>=0){ reveal(slides[cur],0); setHash(); }
   }
+  /* keep every slide's content clear of the footer: shrink it slightly if a language runs long */
+  function fitText(){
+    [].forEach.call(document.querySelectorAll('.slide'),function(s){
+      var box=s.querySelector('.pad')||s.querySelector('.split'); if(!box) return;
+      box.style.transform='';
+      var low=0; [].forEach.call(box.querySelectorAll('*'),function(e){ if(e.offsetParent===box){ var b=e.offsetTop+e.offsetHeight; if(b>low) low=b; } });
+      var limit=956-box.offsetTop;
+      if(low>limit){ box.style.transformOrigin='50% 0'; box.style.transform='scale('+Math.max(.8,limit/low).toFixed(3)+')'; }
+    });
+  }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitText);
+  addEventListener('load',fitText);
   function hashLang(){return /^#en\b/.test(location.hash)?'en':'ar'}
   setLang(hashLang(),true);
   function fromHash(){var m=/slide-(\d+)/.exec(location.hash);return m?Math.max(0,Math.min(N-1,+m[1]-1)):0}
