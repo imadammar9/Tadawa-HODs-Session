@@ -158,122 +158,261 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
 html.en .detour svg{transform:scaleX(-1)}
 </style>
 
-<style>.cg .card{padding:30px 38px}.cg .icbox{width:68px;height:68px;font-size:36px;margin-bottom:18px;border-radius:18px}.cg .card h3{font-size:34px}.cg .card p{font-size:25px;line-height:1.6}</style>
+<style>
+/* ---- year-end visuals ---- */
+.cg .card{padding:30px 38px}.cg .icbox{width:68px;height:68px;font-size:36px;margin-bottom:18px;border-radius:18px}.cg .card h3{font-size:34px}.cg .card p{font-size:25px;line-height:1.6}
+/* virtual meeting window */
+.call{position:absolute;top:150px;left:110px;width:860px;background:#141213;border-radius:34px;padding:20px 20px 0;box-shadow:0 40px 90px rgba(0,0,0,.35);direction:ltr}
+.call .top{display:flex;align-items:center;gap:14px;color:#fff;font-family:var(--lat);font-size:20px;padding:4px 8px 16px}
+.call .live{display:flex;align-items:center;gap:8px;background:#E8563F;border-radius:999px;padding:5px 14px;font-weight:700;letter-spacing:.08em;font-size:16px}
+.call .live i{width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.call .top span.t{opacity:.7;margin-inline-start:auto}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3.1;background:#2e2a2b}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .nm{position:absolute;bottom:10px;left:10px;display:flex;align-items:center;gap:8px;background:rgba(20,18,19,.66);color:#fff;border-radius:10px;padding:4px 12px;font-size:18px;font-family:var(--lat)}
+.tile .nm .ic{font-size:18px}
+.tile.spk{box-shadow:inset 0 0 0 4px var(--teal-glow)}
+.tile.spk::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 4px var(--teal-glow);animation:spk 1.6s ease-in-out infinite}
+@keyframes spk{50%{box-shadow:inset 0 0 0 9px rgba(127,191,205,.35)}}
+.bars3{display:inline-flex;gap:2px;align-items:flex-end;height:16px}.bars3 b{width:3px;background:var(--teal-glow);border-radius:2px;animation:eq 0.9s infinite ease-in-out}.bars3 b:nth-child(2){animation-delay:.2s}.bars3 b:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.cbar{display:flex;justify-content:center;gap:16px;padding:18px 0 20px}
+.cbar span{width:58px;height:58px;border-radius:50%;background:#2e2a2b;color:#fff;display:grid;place-items:center;font-size:26px}
+.cbar span.end{background:#E8563F;width:84px;border-radius:999px}
+html.en .call{left:auto;right:110px}
+html.en .bigheart{left:auto;right:170px}
+html.en .avatar{left:auto;right:230px}
+.tnode .nd{order:2}.tnode:nth-child(even) .cardlet{order:3}
+/* agenda path */
+.apath{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:30px;margin-top:90px}
+.apath::before{content:"";position:absolute;top:70px;inset-inline:8%;height:4px;background:repeating-linear-gradient(90deg,var(--teal-300) 0 14px,transparent 14px 26px);animation:dash 1.4s linear infinite;background-size:26px 4px}
+@keyframes dash{to{background-position:26px 0}}
+.ag{position:relative;text-align:center}
+.ag .dot{width:140px;height:140px;margin:0 auto 30px;border-radius:50%;background:var(--white);border:3px solid var(--teal);color:var(--teal);display:grid;place-items:center;font-size:60px;position:relative;box-shadow:var(--shadow-2)}
+.ag .dot b{position:absolute;top:-6px;inset-inline-end:-6px;width:48px;height:48px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--lat);font-size:24px;display:grid;place-items:center}
+.ag.k .dot{background:var(--gradient);color:#fff;border-color:transparent;box-shadow:0 0 0 14px rgba(14,128,152,.12),var(--shadow-3)}
+.ag.k .dot b{background:#fff;color:var(--teal)}
+.ag h3{font-size:32px;line-height:1.45}
+.ag .min{display:inline-block;margin-top:14px;font-family:var(--lat);font-size:22px;color:var(--teal-deep);background:var(--teal-50);padding:6px 16px;border-radius:999px}
+/* stat icons */
+.stat .si{font-size:54px;color:var(--teal-glow);margin-bottom:26px}
+.stat.hero .si{color:#fff}
+/* bento */
+.bento{display:grid;grid-template-columns:1.05fr 1fr 1fr;grid-template-rows:330px 330px;gap:24px;margin-top:48px}
+.bx{position:relative;border-radius:28px;overflow:hidden;background:var(--white);border:1.5px solid var(--mist-200)}
+.bx.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bx.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,52,61,0) 40%,rgba(10,52,61,.88))}
+.bx .cap{position:absolute;bottom:26px;inset-inline:30px;z-index:2;color:#fff}
+.bx .cap h3{font-size:34px}.bx .cap p{font-size:23px;margin:6px 0 0;opacity:.85;line-height:1.5}
+.bx.txt{padding:30px 34px;display:flex;flex-direction:column}
+.bx.txt .ic{font-size:50px;color:var(--teal)}
+.bx.txt h3{font-size:32px;margin-top:16px}.bx.txt p{font-size:23px;line-height:1.55;color:var(--ink-600);margin:8px 0 0}
+.bx.teal{background:var(--gradient);border:0}.bx.teal .ic,.bx.teal h3{color:#fff}.bx.teal p{color:var(--on-brand-muted)}
+.bx .phonemini{position:absolute;bottom:-60px;inset-inline-end:26px;width:170px;border-radius:26px;border:8px solid #141213;transform:rotate(-6deg)}
+.bx .big{font-family:var(--lat);font-size:72px;font-weight:700;color:var(--teal);line-height:1;margin-top:auto}
+/* orbit */
+.orbit{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+.orbit line{stroke:var(--teal-300);stroke-width:2.5;stroke-dasharray:8 10;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.hubc{position:absolute;width:300px;height:300px;border-radius:50%;background:var(--white);display:grid;place-items:center;box-shadow:0 0 0 22px rgba(14,128,152,.08),0 0 0 48px rgba(14,128,152,.05),var(--shadow-3)}
+.hubc img{width:210px}
+.hubc::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:2px solid var(--teal-200);animation:ripple 3s var(--ease-out) infinite}
+@keyframes ripple{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.pn{position:absolute;transform:translate(-50%,-50%);background:var(--white);border:2px solid var(--teal-100);border-radius:999px;padding:16px 30px;font-size:29px;font-weight:700;color:var(--teal-deep);white-space:nowrap;box-shadow:var(--shadow-2);display:flex;gap:12px;align-items:center}
+.pn .ic{color:var(--teal);font-size:30px}
+.pn.pins_{background:var(--teal);color:#fff;border-color:var(--teal)}.pn.pins_ .ic{color:#fff}
+.legend{position:absolute;bottom:130px;inset-inline-start:128px;display:flex;gap:30px;font-size:24px;color:var(--ink-600)}
+.legend span{display:flex;align-items:center;gap:10px}.legend i{width:22px;height:22px;border-radius:50%;display:inline-block}
+/* hearts */
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hearts .ic{position:absolute;bottom:-80px;color:rgba(255,255,255,.35);fill:rgba(255,255,255,.18);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(-1250px) rotate(25deg);opacity:0}}
+.bigheart{position:absolute;left:170px;top:230px;font-size:420px;color:rgba(255,255,255,.9);fill:rgba(255,255,255,.12);stroke-width:1.2;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:70px;padding-inline:150px}
+.tl::before{content:"";position:absolute;top:262px;inset-inline:0;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--teal-200),var(--teal),var(--teal-deep))}
+html:not(.en) .tl::before{background:linear-gradient(270deg,var(--teal-200),var(--teal),var(--teal-deep))}
+.tnode{display:flex;flex-direction:column;align-items:center;text-align:center}
+.tnode .cardlet{height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+.tnode h3{font-size:28px;line-height:1.35}.tnode p{font-size:21px;line-height:1.5;color:var(--ink-600);margin:8px 0 0}
+.tnode .nd{width:96px;height:96px;border-radius:50%;background:var(--white);border:4px solid var(--teal);display:grid;place-items:center;color:var(--teal);font-size:42px;margin:0 auto;position:relative;z-index:2;box-shadow:var(--shadow-2)}
+.tnode:nth-child(even) .cardlet{order:3;justify-content:flex-start;padding-top:26px}
+.tnode:nth-child(even) .gap{order:1;height:220px}
+.tnode .gap{height:26px}
+.tl .ends{position:absolute;top:212px;font-family:var(--lat);font-weight:700;font-size:26px;color:var(--teal-deep)}
+.tl .e1{inset-inline-start:0}.tl .e2{inset-inline-end:0}
+/* postcard */
+.postcard{position:absolute;inset:130px 150px 150px;background:#fff;border-radius:36px;box-shadow:0 30px 80px rgba(0,0,0,.35);display:grid;grid-template-columns:1fr 1px 520px;gap:60px;padding:80px 90px;color:var(--ink)}
+.postcard .sep{background:var(--mist-200)}
+.postcard h2{font-size:64px;line-height:1.45}
+.postcard .lead{font-size:30px}
+.stamp{width:190px;height:220px;border:6px dashed var(--teal-200);border-radius:14px;display:grid;place-items:center;margin-inline-start:auto;color:var(--teal);font-size:110px;transform:rotate(6deg)}
+.lines{margin-top:60px;display:flex;flex-direction:column;gap:38px}
+.lines i{display:block;height:3px;background:var(--mist-200);border-radius:2px}
+.sign{font-size:40px;font-weight:700;color:var(--teal);margin-top:40px}
+/* avatar */
+.avatar{position:absolute;top:50%;left:230px;width:430px;height:430px;margin-top:-260px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.avatar .core{width:300px;height:300px;border-radius:50%;background:#fff;color:var(--teal);display:grid;place-items:center;font-family:var(--lat);font-weight:700;font-size:120px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.avatar .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:ripple 3.2s var(--ease-out) infinite}
+.avatar .ring:nth-child(2){animation-delay:1.6s}
+.avatar .badge{position:absolute;bottom:40px;inset-inline-end:10px;background:#fff;color:var(--teal-deep);border-radius:999px;padding:12px 26px;font-size:26px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow-3)}
+.avatar .badge .ic{color:var(--teal)}
+/* org */
+.org{position:relative;margin-top:40px;height:560px}
+.org > svg{position:absolute;inset:0;width:100%;height:100%}
+.org > svg path{fill:none;stroke:var(--teal-300);stroke-width:3;stroke-dasharray:8 9;animation:flow 1.2s linear infinite}
+.oc{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:var(--gradient);color:#fff;border-radius:999px;padding:18px 40px 18px 18px;box-shadow:var(--shadow-3)}
+html:not(.en) .oc{padding:18px 18px 18px 40px}
+.oc .av{width:96px;height:96px;border-radius:50%;background:#fff;color:var(--teal);display:grid;place-items:center;font-family:var(--lat);font-weight:700;font-size:40px}
+.oc b{display:block;font-size:36px}.oc span{font-size:24px;opacity:.85}
+.onodes{position:absolute;top:300px;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.onode{background:var(--white);border:1.5px solid var(--mist-200);border-radius:24px;padding:28px 24px;text-align:center;box-shadow:var(--shadow-2)}
+.onode .ic{font-size:50px;color:var(--teal)}
+.onode h3{font-size:29px;margin-top:14px}.onode p{font-size:21px;color:var(--ink-600);margin:6px 0 0;line-height:1.5}
+/* roadmap */
+.road{position:absolute;left:0;right:0;top:420px;height:380px}
+.road svg{position:absolute;inset:0;width:100%;height:100%}
+.road .rd{fill:none;stroke:#3a3536;stroke-width:46;stroke-linecap:round}
+.road .ln{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:22 22;animation:flow 1.4s linear infinite;opacity:.6}
+.rpins{position:absolute;left:128px;right:128px;top:330px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.rpin{text-align:center}
+.rpin .rpm{width:110px;height:110px;margin:0 auto;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gradient);display:grid;place-items:center;box-shadow:0 16px 30px rgba(0,0,0,.35)}
+.rpin .rpm .ic{transform:rotate(45deg);font-size:50px;color:#fff}
+.rpin .rpc{margin-top:200px;background:var(--ink-card);border-top:5px solid var(--teal);border-radius:22px;padding:24px 26px}
+.rpin:nth-child(even) .rpc{margin-top:250px}
+.rpin:nth-child(even) .rpm{margin-top:60px}
+.rpin h3{font-size:30px;color:#fff}.rpin p{font-size:22px;color:rgba(255,255,255,.72);margin:8px 0 0;line-height:1.5}
+/* closing */
+.famimg{position:absolute;bottom:0;inset-inline-end:60px;width:1050px;border-radius:40px 40px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(0,0,0,.25)}
+.famimg img{display:block;width:100%}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-40px;width:14px;height:26px;border-radius:4px;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(1200px) rotate(720deg)}}
+.qrbox{display:flex;align-items:center;gap:20px;margin-top:50px}
+@media (prefers-reduced-motion:reduce){.call .live i,.tile.spk::after,.bars3 b,.apath::before,.orbit line,.hubc::before,.hearts .ic,.bigheart,.avatar .ring,.org > svg path,.road .ln,.confetti i{animation:none}}
+</style>
 <div class="viewport" id="vp">
 <div class="stage" id="stage">
 <section class="slide brand" data-title="Cover">
-  <div class="hb" data-peak=".24" data-s="1.7" data-tone="white" style="top:990px"></div>
-  <div class="pad" style="display:flex;flex-direction:column">
-    <img src="img/logo-white.svg" alt="TADAWA تداوىٰ" style="width:470px;align-self:flex-start" data-a data-en-alt="TADAWA">
-    <div style="margin-top:110px">
-      <p class="eyebrow" data-a style="font-weight:500;font-size:32px" data-en="Tadawa company meeting · &lt;span class=&quot;num&quot;&gt;26.12.2026&lt;/span&gt;">الاجتماع العام لفريق تداوىٰ · <span class="num">26.12.2026</span></p>
-      <h1 data-a style="font-size:124px;line-height:1.3;font-weight:700" data-en="Thank you &lt;span class=&quot;num&quot;&gt;2026&lt;/span&gt;…&lt;br&gt;hello &lt;span class=&quot;num&quot;&gt;2027&lt;/span&gt;!">شكراً <span class="num">2026</span>…<br>أهلاً <span class="num">2027</span>!</h1>
-    </div>
-    <p data-a style="margin-top:auto;font-size:32px;color:var(--on-brand-muted)" data-en="Your personal doctor, wherever you are!">طبيبك الخاص أينما كنت!</p>
-  </div>
+<div class="hb" data-peak=".24" data-s="1.7" data-tone="white" style="top:990px"></div>
+<div class="pad" style="display:flex;flex-direction:column">
+<img src="img/logo-white.svg" alt="TADAWA تداوىٰ" style="width:400px;align-self:flex-start" data-a data-en-alt="TADAWA">
+<div style="margin-top:120px;max-width:820px">
+<p class="eyebrow" data-a style="font-weight:500;font-size:32px" data-en="Tadawa company meeting · online">الاجتماع العام لفريق تداوىٰ · أونلاين</p>
+<h1 data-a style="font-size:116px;line-height:1.3;font-weight:700" data-en="Thank you &lt;span class=&quot;num&quot;&gt;2026&lt;/span&gt;…&lt;br&gt;hello &lt;span class=&quot;num&quot;&gt;2027&lt;/span&gt;!">شكراً <span class="num">2026</span>…<br>أهلاً <span class="num">2027</span>!</h1>
+<div data-a style="display:flex;gap:18px;margin-top:44px;flex-wrap:wrap">
+<span class="chip" style="background:rgba(255,255,255,.16);color:#fff;font-size:28px"><i data-i="calendar"></i> <span class="num">26.12.2026</span></span>
+<span class="chip" style="background:rgba(255,255,255,.16);color:#fff;font-size:28px"><i data-i="clock"></i> <span class="num">4:00 PM</span></span>
+<span class="chip" style="background:rgba(255,255,255,.16);color:#fff;font-size:28px"><i data-i="video"></i> Google Meet</span>
+</div>
+</div></div>
+<div class="call" data-a><div class="top"><span class="live"><i></i>LIVE</span><span>Tadawa · Year-End 2026</span><span class="t">04:00 PM</span></div>
+<div class="tiles"><div class="tile spk"><img src="img/tile-dr-sami.jpg" alt=""><span class="nm"><span class=bars3><b></b><b></b><b></b></span>Dr. Sami</span></div><div class="tile"><img src="img/tile-dr-lina.jpg" alt=""><span class="nm"><i data-i="mic"></i>Dr. Lina</span></div><div class="tile"><img src="img/tile-dad.jpg" alt=""><span class="nm"><i data-i="mic"></i>Ahmad</span></div><div class="tile"><img src="img/tile-mum.jpg" alt=""><span class="nm"><i data-i="mic"></i>Rana</span></div><div class="tile"><img src="img/tile-teta.jpg" alt=""><span class="nm"><i data-i="mic"></i>Teta</span></div><div class="tile"><img src="img/tile-girl.jpg" alt=""><span class="nm"><i data-i="mic"></i>Lulu</span></div></div>
+<div class="cbar"><span><i data-i="mic"></i></span><span><i data-i="video"></i></span><span><i data-i="hand"></i></span><span><i data-i="message"></i></span><span class="end"><i data-i="phone"></i></span></div></div>
 </section>
 
 <section class="slide light"><div class="pad">
-<p class="eyebrow" data-a data-en="Agenda">جدول الاجتماع</p>
-<h2 data-a data-en="One hour to &lt;em&gt;close the year together&lt;/em&gt;">ساعة واحدة <em>لنختم العام معاً</em></h2>
-<div class="steps" style="max-width:1300px"><div class="step hl" data-a><span class="n">1</span><span  data-en="&lt;span class=&quot;num&quot;&gt;2026&lt;/span&gt; in review: what we built together">حصاد <span class="num">2026</span>: ما أنجزناه معاً</span></div><div class="step" data-a><span class="n">2</span><span  data-en="Thank you and farewell, Dr. Aya Alkailani">شكر ووداع د. آية الكيلاني</span></div><div class="step" data-a><span class="n">3</span><span  data-en="Welcome, Dr. Dima Alhakawati">أهلاً د. ديما الحكواتي</span></div><div class="step" data-a><span class="n">4</span><span  data-en="Looking ahead to &lt;span class=&quot;num&quot;&gt;2027&lt;/span&gt;">نظرة على <span class="num">2027</span></span></div><div class="step" data-a><span class="n">5</span><span  data-en="Open floor and Q&amp;amp;A">أسئلة ونقاش مفتوح</span></div></div>
+<p class="eyebrow" data-a  data-en="Agenda">جدول الاجتماع</p>
+<h2 data-a  data-en="One hour to &lt;em&gt;close the year together&lt;/em&gt;">ساعة واحدة <em>لنختم العام معاً</em></h2>
+<div class="apath"><div class="ag k" data-a><div class="dot"><i data-i="chart"></i><b>1</b></div><h3  data-en="&lt;span class=&quot;num&quot;&gt;2026&lt;/span&gt; in review">حصاد <span class="num">2026</span></h3><span class="min">15 min</span></div><div class="ag" data-a><div class="dot"><i data-i="heart"></i><b>2</b></div><h3  data-en="Farewell, Dr. Aya">وداع د. آية</h3><span class="min">10 min</span></div><div class="ag" data-a><div class="dot"><i data-i="star"></i><b>3</b></div><h3  data-en="Welcome, Dr. Dima">أهلاً د. ديما</h3><span class="min">10 min</span></div><div class="ag" data-a><div class="dot"><i data-i="flag"></i><b>4</b></div><h3  data-en="Looking at &lt;span class=&quot;num&quot;&gt;2027&lt;/span&gt;">نظرة على <span class="num">2027</span></h3><span class="min">10 min</span></div><div class="ag" data-a><div class="dot"><i data-i="message"></i><b>5</b></div><h3  data-en="Q&amp;amp;A">أسئلة ونقاش</h3><span class="min">10 min</span></div></div>
+<div class="tip" data-a style="margin-top:80px"><i data-i="video"></i><span  data-en="Cameras on if you can, mics muted when not speaking, and raise your hand for questions.">نرجو تشغيل الكاميرا إن أمكن، وكتم الميكروفون عند عدم الحديث، واستخدام زر رفع اليد للأسئلة.</span></div>
 </div><div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">02</span></div></section>
 
 <section class="slide dark">
-<div class="hb" data-peak=".7" data-s="1.2" data-tone="dark" style="top:930px"></div>
+<div class="hb" data-peak=".7" data-s="1.2" data-tone="dark" style="top:960px"></div>
 <div class="pad">
-<p class="eyebrow" data-a data-en="2026 in review">حصاد 2026</p>
-<h2 data-a data-en="A year of &lt;em&gt;real care&lt;/em&gt; for our patients">عامٌ من <em>الرعاية الحقيقية</em> لمرضانا</h2>
-<div class="stats" style="grid-template-columns:repeat(4,1fr);margin-top:90px">
-<div class="stat hero" data-a><div class="v" data-count="4000" data-suf="+">4,000+</div><div class="k" data-en="Visits conducted">زيارة منجزة</div></div>
-<div class="stat" data-a><div class="v" data-count="3">3</div><div class="k" data-en="Clinics: Amman, Al Tafileh, Irbid">مراكز: عمّان، الطفيلة، إربد</div></div>
-<div class="stat" data-a><div class="v" data-count="40" data-suf="+">40+</div><div class="k" data-en="Healthcare professionals">كادر صحي متخصص</div></div>
-<div class="stat" data-a><div class="v">24/7</div><div class="k" data-en="Doctors on the app">أطباء عبر التطبيق</div></div>
+<p class="eyebrow" data-a  data-en="2026 in review">حصاد 2026</p>
+<h2 data-a  data-en="A year of &lt;em&gt;real care&lt;/em&gt; for our patients">عامٌ من <em>الرعاية الحقيقية</em> لمرضانا</h2>
+<div class="stats" style="grid-template-columns:repeat(4,1fr);margin-top:80px">
+<div class="stat hero" data-a><div class="si"><i data-i="activity"></i></div><div class="v" data-count="4000" data-suf="+">4,000+</div><div class=k data-en="Visits conducted">زيارة منجزة</div></div>
+<div class="stat" data-a><div class="si"><i data-i="pin"></i></div><div class="v" data-count="3" data-suf="">3</div><div class=k data-en="Clinics: Amman, Al Tafileh, Irbid">مراكز: عمّان، الطفيلة، إربد</div></div>
+<div class="stat" data-a><div class="si"><i data-i="users"></i></div><div class="v" data-count="40" data-suf="+">40+</div><div class=k data-en="Healthcare professionals">كادر صحي متخصص</div></div>
+<div class="stat" data-a><div class="si"><i data-i="clock"></i></div><div class="v">24/7</div><div class=k data-en="Doctors on the app">أطباء عبر التطبيق</div></div>
 </div></div></section>
 
 <section class="slide light"><div class="pad">
-<p class="eyebrow" data-a data-en="Highlights of the year">أبرز محطات العام</p>
-<h2 data-a data-en="What we &lt;em&gt;built together&lt;/em&gt; this year">ما <em>بنيناه معاً</em> هذا العام</h2>
-<div class="cg" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px">
-<div class="card hero" data-a><div class="icbox"><i data-i="home"></i></div><h3  data-en="Clinics closer to people">مراكز أقرب للناس</h3><p  data-en="The Tadawa Medical Center in Al Tafileh and the Irbid clinic, alongside Amman.">مركز تداوىٰ الطبي في الطفيلة وعيادة إربد إلى جانب عيادة عمّان.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="shield"></i></div><h3  data-en="New partners">شركاء جدد</h3><p  data-en="Companies, insurers and TPAs that trusted Tadawa with their employees&#x27; care.">شركات وجهات تأمين وإدارات نفقات طبية وثقت بتداوىٰ لرعاية موظفيها.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="book"></i></div><h3  data-en="New guides and materials">أدلة ومواد جديدة</h3><p  data-en="Patient guides for telemedicine and Al Tafileh, plus doctor, secretary and nursing handbooks.">أدلة المرضى للطبابة عن بعد ومركز الطفيلة، وأدلة الأطباء والسكرتاريا والتمريض.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="message"></i></div><h3  data-en="Orientation sessions">جلسات توعية</h3><p  data-en="Health days and orientation sessions on the app and the family doctor for company staff.">أيام صحية وجلسات تعريفية لموظفي الشركات حول التطبيق وطبيب الأسرة.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="globe"></i></div><h3  data-en="A stronger online presence">حضور رقمي أقوى</h3><p  data-en="Our new website &lt;span class=&quot;lat&quot;&gt;web.tadawa.com&lt;/span&gt; and Instagram &lt;span class=&quot;lat&quot;&gt;@tadawa.jo&lt;/span&gt;.">موقع تداوىٰ الجديد <span class="lat">web.tadawa.com</span> وحساب إنستغرام <span class="lat">@tadawa.jo</span>.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="bars"></i></div><h3  data-en="Decisions built on data">قرارات مبنية على البيانات</h3><p  data-en="An internal analytics dashboard following visits, revenue and service use.">لوحة تحليلات داخلية تتابع الزيارات والإيرادات واستخدام الخدمات.</p></div>
+<p class="eyebrow" data-a  data-en="Highlights of the year">أبرز محطات العام</p>
+<h2 data-a  data-en="What we &lt;em&gt;built together&lt;/em&gt; this year">ما <em>بنيناه معاً</em> هذا العام</h2>
+<div class="bento">
+<div class="bx photo" data-a style="grid-row:span 2"><img src="img/tafileh.jpg" alt="" style="object-position:center 40%"><div class="cap"><h3  data-en="Tadawa Medical Center, Al Tafileh">مركز تداوىٰ الطبي في الطفيلة</h3><p  data-en="Care closer to people, alongside Amman and Irbid.">رعاية أقرب للناس، إلى جانب عيادتي عمّان وإربد.</p></div></div>
+<div class="bx txt teal" data-a><i data-i="shield"></i><h3  data-en="New partners">شركاء جدد</h3><p  data-en="Companies and insurers trusted us with their staff.">شركات وجهات تأمين وثقت بنا لرعاية موظفيها.</p><div class="big" style="color:#fff">9+</div></div>
+<div class="bx txt" data-a style="padding:0"><img src="img/app-home.jpg" alt="" class="phonemini" style="bottom:-120px;width:200px"><div style="padding:30px 34px;max-width:62%"><i data-i="zap" style="color:var(--teal);font-size:50px"></i><h3  data-en="The app in every home">التطبيق في كل بيت</h3><p  data-en="A video family doctor, 24/7.">طبيب أسرة بفيديو على مدار الساعة.</p></div></div>
+<div class="bx photo" data-a><img src="img/handbook.jpg" alt="" style="object-position:top"><div class="cap"><h3  data-en="Guides and handbooks">أدلة وأنظمة عمل</h3><p  data-en="For patients, doctors, front desk and nurses.">أدلة للمرضى والأطباء والسكرتاريا والتمريض.</p></div></div>
+<div class="bx txt" data-a><i data-i="globe"></i><h3  data-en="Stronger online">حضور رقمي أقوى</h3><p  data-en="&lt;span class=&quot;lat&quot;&gt;web.tadawa.com&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;lat&quot;&gt;@tadawa.jo&lt;/span&gt;"><span class="lat">web.tadawa.com</span><br><span class="lat">@tadawa.jo</span></p><div style="margin-top:auto;display:flex;gap:14px;color:var(--teal);font-size:40px"><i data-i="message"></i><i data-i="video"></i><i data-i="heart"></i></div></div>
 </div></div><div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">04</span></div></section>
 
-<section class="slide light"><div class="pad">
-<p class="eyebrow" data-a data-en="Our 2026 partners">شركاء 2026</p>
-<h2 data-a data-en="Thank you to everyone who &lt;em&gt;trusted us&lt;/em&gt;">شكراً لكل من <em>وثق بنا</em></h2>
-<div class="flow" style="gap:22px;margin-top:80px;max-width:1600px"><span class="chip" data-a style="font-size:34px;padding:20px 36px" data-en="Arab Potash">مناجم الفوسفات والبوتاس</span><span class="chip" data-a style="font-size:34px;padding:20px 36px" data-en="Miyahuna">مياهنا</span><span class="chip" data-a style="font-size:34px;padding:20px 36px" data-en="Jordan Cement">الإسمنت الأردنية</span><span class="chip" data-a style="font-size:34px;padding:20px 36px" data-en="United Med">المتحدون</span><span class="chip" data-a style="font-size:34px;padding:20px 36px" data-en="InterContinental Amman">فندق إنتركونتيننتال عمّان</span><span class="chip" data-a style="font-size:34px;padding:20px 36px" data-en="Islamic Educational College">الكلية العلمية الإسلامية</span><span class="chip" data-a style="font-size:34px;padding:20px 36px" data-en="Tamweelcom">تمويلكم</span><span class="chip" data-a style="font-size:34px;padding:20px 36px" data-en="MedNet">ميدنت</span><span class="chip" data-a style="font-size:34px;padding:20px 36px" data-en="Delta Insurance">دلتا للتأمين</span></div>
-<p class="lead" data-a style="margin-top:80px" data-en="Behind every partnership is a whole team: doctors, nurses, front desk, sales and tech.">وراء كل شراكة فريق كامل: أطباء، تمريض، سكرتاريا، مبيعات وتقنية.</p>
-</div><div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">05</span></div></section>
+<section class="slide light">
+<svg class="orbit" viewBox="0 0 1920 1080"><line x1="960" y1="640" x2="960" y2="340"/><line x1="960" y1="640" x2="1371" y2="410"/><line x1="960" y1="640" x2="1590" y2="588"/><line x1="960" y1="640" x2="1514" y2="790"/><line x1="960" y1="640" x2="1179" y2="922"/><line x1="960" y1="640" x2="741" y2="922"/><line x1="960" y1="640" x2="406" y2="790"/><line x1="960" y1="640" x2="330" y2="588"/><line x1="960" y1="640" x2="549" y2="410"/></svg>
+<div class="pad" style="padding-top:100px"><p class="eyebrow" data-a  data-en="Our 2026 partners">شركاء 2026</p><h2 data-a style="font-size:64px" data-en="Thank you to everyone who &lt;em&gt;trusted us&lt;/em&gt;">شكراً لكل من <em>وثق بنا</em></h2></div>
+<div class="hubc" data-a style="left:810px;top:490px"><img src="img/logo-color.svg" alt="TADAWA"></div>
+<div class="pn" data-a style="left:960px;top:340px"><i data-i="users"></i><span  data-en="Arab Potash">مناجم البوتاس</span></div><div class="pn" data-a style="left:1371px;top:410px"><i data-i="users"></i><span  data-en="Miyahuna">مياهنا</span></div><div class="pn" data-a style="left:1590px;top:588px"><i data-i="users"></i><span  data-en="Jordan Cement">الإسمنت الأردنية</span></div><div class="pn pins_" data-a style="left:1514px;top:790px"><i data-i="shield"></i><span  data-en="United Med">المتحدون</span></div><div class="pn" data-a style="left:1179px;top:922px"><i data-i="users"></i><span  data-en="InterContinental Amman">إنتركونتيننتال عمّان</span></div><div class="pn" data-a style="left:741px;top:922px"><i data-i="users"></i><span  data-en="Islamic Educational College">الكلية العلمية الإسلامية</span></div><div class="pn" data-a style="left:406px;top:790px"><i data-i="users"></i><span  data-en="Tamweelcom">تمويلكم</span></div><div class="pn pins_" data-a style="left:330px;top:588px"><i data-i="shield"></i><span  data-en="MedNet">ميدنت</span></div><div class="pn pins_" data-a style="left:549px;top:410px"><i data-i="shield"></i><span  data-en="Delta Insurance">دلتا للتأمين</span></div>
+<div class="legend" data-a style="bottom:60px"><span><i style="background:var(--teal)"></i><span  data-en="Insurers and TPAs">تأمين وإدارة نفقات طبية</span></span><span><i style="background:#fff;border:2px solid var(--teal-100)"></i><span  data-en="Companies">شركات</span></span></div>
+</section>
 
 <section class="slide brand">
-<div class="hb" data-peak=".5" data-s="1.6" data-tone="white" style="top:860px"></div>
-<div class="pad" style="display:flex;flex-direction:column;justify-content:center;padding-bottom:300px">
+<div class="hearts"><i data-i="heart" style="left:32%;font-size:49px;animation-duration:9.7s;animation-delay:-5.5s"></i><i data-i="heart" style="left:21%;font-size:35px;animation-duration:9.5s;animation-delay:-5.6s"></i><i data-i="heart" style="left:39%;font-size:78px;animation-duration:9.4s;animation-delay:-7.3s"></i><i data-i="heart" style="left:48%;font-size:47px;animation-duration:14.5s;animation-delay:-11.6s"></i><i data-i="heart" style="left:35%;font-size:43px;animation-duration:15.6s;animation-delay:-0.4s"></i><i data-i="heart" style="left:84%;font-size:46px;animation-duration:14.6s;animation-delay:-2.7s"></i><i data-i="heart" style="left:41%;font-size:48px;animation-duration:13.4s;animation-delay:-10.2s"></i><i data-i="heart" style="left:49%;font-size:35px;animation-duration:14.9s;animation-delay:-4.7s"></i><i data-i="heart" style="left:51%;font-size:62px;animation-duration:10.7s;animation-delay:-3.5s"></i><i data-i="heart" style="left:37%;font-size:35px;animation-duration:15.6s;animation-delay:-11.5s"></i><i data-i="heart" style="left:72%;font-size:49px;animation-duration:9.1s;animation-delay:-4.1s"></i><i data-i="heart" style="left:92%;font-size:49px;animation-duration:14.9s;animation-delay:-7.1s"></i><i data-i="heart" style="left:54%;font-size:57px;animation-duration:13.2s;animation-delay:-6.0s"></i><i data-i="heart" style="left:22%;font-size:44px;animation-duration:11.1s;animation-delay:-11.4s"></i><i data-i="heart" style="left:7%;font-size:35px;animation-duration:9.3s;animation-delay:-8.8s"></i><i data-i="heart" style="left:37%;font-size:63px;animation-duration:12.7s;animation-delay:-6.6s"></i></div>
+<i data-i="heart" class="bigheart"></i>
+<div class="pad" style="display:flex;flex-direction:column;justify-content:center;padding-bottom:200px;max-width:1150px">
 <p class="eyebrow" data-a style="font-size:34px" data-en="Thank you and farewell">شكر ووداع</p>
-<h1 data-a style="font-size:116px;line-height:1.3;font-weight:700" data-en="Thank you, Dr. Aya Alkailani">شكراً د. آية الكيلاني</h1>
+<h1 data-a style="font-size:110px;line-height:1.3;font-weight:700" data-en="Thank you, Dr. Aya Alkailani">شكراً د. آية الكيلاني</h1>
 <p class="lead" data-a style="font-size:38px" data-en="Head of Family Medicine · since February &lt;span class=&quot;num&quot;&gt;2024&lt;/span&gt;">رئيسة قسم طب الأسرة · منذ شباط <span class="num">2024</span></p>
 </div></section>
 
 <section class="slide light"><div class="pad">
-<p class="eyebrow" data-a data-en="Dr. Aya&#x27;s mark on Tadawa">بصمة د. آية</p>
-<h2 data-a data-en="Leadership that &lt;em&gt;left a mark&lt;/em&gt; everywhere">قيادةٌ <em>تركت أثراً</em> في كل زاوية</h2>
-<div class="cg" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px">
-<div class="card hero" data-a><div class="icbox"><i data-i="activity"></i></div><h3  data-en="Leading Family Medicine">قيادة قسم طب الأسرة</h3><p  data-en="Led family doctors, GPs and clinical teams, including the Al Tafileh center.">أشرفت على أطباء الأسرة والأطباء العامين والفرق السريرية، بما فيها مركز الطفيلة.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="home"></i></div><h3  data-en="Preparing Al Tafileh">تجهيز مركز الطفيلة</h3><p  data-en="Led the pre-opening of the center: equipment, supplies and medicines.">قادت التحضير لافتتاح المركز: الأجهزة والمستلزمات والأدوية.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="book"></i></div><h3  data-en="The Telemedicine Doctor Handbook">دليل طبيب الطبابة عن بعد</h3><p  data-en="Wrote the clinical reference our doctors rely on every day.">وضعت المرجع السريري الذي يعتمد عليه أطباؤنا يومياً.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="calendar"></i></div><h3  data-en="Morning reports and training">التقرير الصباحي والتدريب</h3><p  data-en="Doctors&#x27; morning report meetings, lectures and teaching sessions.">اجتماعات الأطباء الصباحية، والمحاضرات والجلسات التعليمية.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="shield"></i></div><h3  data-en="Follow-up and prevention">المتابعة والوقاية</h3><p  data-en="Patient follow-up and screening programs, complaints and incident reports.">برامج متابعة المرضى والفحوصات الوقائية، وإدارة الشكاوى والحوادث.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="zap"></i></div><h3  data-en="The app and our partners">التطبيق والشركاء</h3><p  data-en="Worked with tech on the platform, and with insurers and MedNet on approvals.">عملت مع فريق التقنية على المنصة، ومع شركات التأمين وميدنت على الموافقات.</p></div>
-</div></div><div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">07</span></div></section>
+<p class="eyebrow" data-a  data-en="Dr. Aya&#x27;s mark on Tadawa">بصمة د. آية</p>
+<h2 data-a  data-en="Leadership that &lt;em&gt;left a mark&lt;/em&gt; everywhere">قيادةٌ <em>تركت أثراً</em> في كل زاوية</h2>
+<div class="tl"><div class="tnode" data-a><div class="cardlet"><h3  data-en="Leading Family Medicine">قيادة طب الأسرة</h3><p  data-en="Family doctors, GPs and clinical teams.">أطباء الأسرة والأطباء العامون والفرق السريرية.</p></div><div class="nd"><i data-i="activity"></i></div><div class="gap"></div></div><div class="tnode" data-a><div class="cardlet"><h3  data-en="Preparing Al Tafileh">تجهيز مركز الطفيلة</h3><p  data-en="Equipment, supplies and medicines before opening.">الأجهزة والمستلزمات والأدوية قبل الافتتاح.</p></div><div class="nd"><i data-i="home"></i></div><div class="gap"></div></div><div class="tnode" data-a><div class="cardlet"><h3  data-en="The Telemedicine Doctor Handbook">دليل طبيب الطبابة عن بعد</h3><p  data-en="The clinical reference for our doctors.">المرجع السريري لأطبائنا.</p></div><div class="nd"><i data-i="book"></i></div><div class="gap"></div></div><div class="tnode" data-a><div class="cardlet"><h3  data-en="Morning reports and training">التقرير الصباحي والتدريب</h3><p  data-en="Daily meetings and teaching lectures.">اجتماعات يومية ومحاضرات تعليمية.</p></div><div class="nd"><i data-i="calendar"></i></div><div class="gap"></div></div><div class="tnode" data-a><div class="cardlet"><h3  data-en="Follow-up and prevention">المتابعة والوقاية</h3><p  data-en="Follow-up and screening programs.">برامج متابعة وفحوصات وقائية.</p></div><div class="nd"><i data-i="shield"></i></div><div class="gap"></div></div><div class="tnode" data-a><div class="cardlet"><h3  data-en="The app and partners">التطبيق والشركاء</h3><p  data-en="With tech, insurers and MedNet.">مع فريق التقنية وشركات التأمين وميدنت.</p></div><div class="nd"><i data-i="zap"></i></div><div class="gap"></div></div><span class="ends e1 lat">Feb 2024</span><span class="ends e2 lat">Dec 2026</span></div>
+</div><div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">07</span></div></section>
 
 <section class="slide dark">
-<div class="hb" data-peak=".3" data-s="1.2" data-tone="dark" style="top:880px"></div>
-<div class="pad" style="display:flex;flex-direction:column;justify-content:center;padding-bottom:320px">
-<p class="eyebrow" data-a data-en="From the Tadawa team">من فريق تداوىٰ</p>
-<h2 data-a style="font-size:72px;line-height:1.45" data-en="Dr. Aya, thank you for every patient you cared for,&lt;br&gt;and every doctor who &lt;em&gt;learned from you&lt;/em&gt;.">د. آية، شكراً لكل مريضٍ اعتنيتِ به،<br>ولكل طبيبٍ <em>تعلّم منكِ</em>.</h2>
-<p class="lead" data-a data-en="We wish you every success in your next step. You will always be part of the Tadawa family.">نتمنى لكِ كل التوفيق في خطوتكِ القادمة، وستبقين دائماً جزءاً من عائلة تداوىٰ.</p>
-</div></section>
-
-<section class="slide brand">
-<div class="hb" data-peak=".7" data-s="1.6" data-tone="white" style="top:880px"></div>
-<div class="pad" style="display:flex;flex-direction:column;justify-content:center;padding-bottom:300px">
-<p class="eyebrow" data-a style="font-size:34px" data-en="Please welcome">نرحّب بـ</p>
-<h1 data-a style="font-size:116px;line-height:1.3;font-weight:700" data-en="Dr. Dima Alhakawati">د. ديما الحكواتي</h1>
-<p class="lead" data-a style="font-size:36px" data-en="Our new Head of Family Medicine · Family Medicine Team Lead &amp;amp; Medical Operations Coordinator">رئيسة قسم طب الأسرة الجديدة · قائدة فريق طب الأسرة ومنسقة العمليات الطبية</p>
-</div></section>
-
-<section class="slide light"><div class="pad">
-<p class="eyebrow" data-a data-en="From January 2027">ابتداءً من كانون الثاني 2027</p>
-<h2 data-a data-en="Dr. Dima is your &lt;em&gt;new medical lead&lt;/em&gt;">د. ديما هي <em>مرجعكم الطبي</em> الجديد</h2>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:70px">
-<div class="card hero" data-a><div class="icbox"><i data-i="activity"></i></div><h3  data-en="Leading the medical team">قيادة الفريق الطبي</h3><p  data-en="Family doctors, GPs and nurses in every clinic and on the app.">أطباء الأسرة والأطباء العامون والتمريض في جميع المراكز وعبر التطبيق.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="check"></i></div><h3  data-en="Quality and follow-up">الجودة والمتابعة</h3><p  data-en="Clinical standards, patient follow-up and chronic cases.">المعايير السريرية، ومتابعة المرضى، والحالات المزمنة.</p></div>
-<div class="card" data-a><div class="icbox"><i data-i="message"></i></div><h3  data-en="Your medical questions">أسئلتكم الطبية</h3><p  data-en="Referrals, urgent cases and daily instructions to the teams go through her.">الإحالات، والحالات الطارئة، والتعليمات اليومية للفرق تمرّ عبرها.</p></div>
+<div class="hearts"><i data-i="heart" style="left:32%;font-size:49px;animation-duration:9.7s;animation-delay:-5.5s"></i><i data-i="heart" style="left:21%;font-size:35px;animation-duration:9.5s;animation-delay:-5.6s"></i><i data-i="heart" style="left:39%;font-size:78px;animation-duration:9.4s;animation-delay:-7.3s"></i><i data-i="heart" style="left:48%;font-size:47px;animation-duration:14.5s;animation-delay:-11.6s"></i><i data-i="heart" style="left:35%;font-size:43px;animation-duration:15.6s;animation-delay:-0.4s"></i><i data-i="heart" style="left:84%;font-size:46px;animation-duration:14.6s;animation-delay:-2.7s"></i><i data-i="heart" style="left:41%;font-size:48px;animation-duration:13.4s;animation-delay:-10.2s"></i><i data-i="heart" style="left:49%;font-size:35px;animation-duration:14.9s;animation-delay:-4.7s"></i><i data-i="heart" style="left:51%;font-size:62px;animation-duration:10.7s;animation-delay:-3.5s"></i><i data-i="heart" style="left:37%;font-size:35px;animation-duration:15.6s;animation-delay:-11.5s"></i><i data-i="heart" style="left:72%;font-size:49px;animation-duration:9.1s;animation-delay:-4.1s"></i><i data-i="heart" style="left:92%;font-size:49px;animation-duration:14.9s;animation-delay:-7.1s"></i><i data-i="heart" style="left:54%;font-size:57px;animation-duration:13.2s;animation-delay:-6.0s"></i><i data-i="heart" style="left:22%;font-size:44px;animation-duration:11.1s;animation-delay:-11.4s"></i><i data-i="heart" style="left:7%;font-size:35px;animation-duration:9.3s;animation-delay:-8.8s"></i><i data-i="heart" style="left:37%;font-size:63px;animation-duration:12.7s;animation-delay:-6.6s"></i></div>
+<div class="postcard" data-a>
+<div style="display:flex;flex-direction:column">
+<p class="eyebrow" data-en="From the Tadawa team">من فريق تداوىٰ</p>
+<h2  data-en="Dr. Aya, thank you for every patient you cared for, and every doctor who &lt;em&gt;learned from you&lt;/em&gt;.">د. آية، شكراً لكل مريضٍ اعتنيتِ به، ولكل طبيبٍ <em>تعلّم منكِ</em>.</h2>
+<p class="lead" data-en="We wish you every success in your next step. You will always be part of the Tadawa family.">نتمنى لكِ كل التوفيق في خطوتكِ القادمة، وستبقين دائماً جزءاً من عائلة تداوىٰ.</p>
 </div>
-<div class="tip" data-a style="margin-top:56px"><i data-i="bulb"></i><span  data-en="Please support Dr. Dima in her first weeks and share anything that helps her get going fast.">نرجو من الجميع دعم د. ديما في أسابيعها الأولى، ومشاركتها كل ما يساعدها على الانطلاق بسرعة.</span></div>
-</div><div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">10</span></div></section>
-
-<section class="slide dark">
-<div class="pad">
-<p class="eyebrow" data-a data-en="Looking ahead to 2027">نظرة على 2027</p>
-<h2 data-a data-en="Next step: &lt;em&gt;the family doctor first&lt;/em&gt;">الخطوة القادمة: <em>طبيب الأسرة أولاً</em></h2>
-<div class="qgrid" style="margin-top:70px">
-<div data-a><h3  data-en="The family doctor model for companies">نموذج طبيب الأسرة للشركات</h3><p  data-en="Employees start their care with a Tadawa family doctor first.">يبدأ الموظف رحلته العلاجية مع طبيب الأسرة في تداوىٰ أولاً.</p></div>
-<div data-a><h3  data-en="Chronic care">رعاية الأمراض المزمنة</h3><p  data-en="A dedicated team for regular follow-up of chronic patients.">فريق مخصص لمتابعة المرضى المزمنين بانتظام.</p></div>
-<div data-a><h3  data-en="Better tools in the clinics">أدوات أحدث في العيادات</h3><p  data-en="Tablets instead of stations, easier for doctors and patients.">أجهزة لوحية بدل المحطات، وتجربة أسهل للطبيب والمريض.</p></div>
-<div data-a><h3  data-en="New partners and markets">شراكات وأسواق جديدة</h3><p  data-en="More companies and partners in Jordan and beyond.">المزيد من الشركات والشركاء داخل الأردن وخارجه.</p></div>
+<div class="sep"></div>
+<div style="display:flex;flex-direction:column">
+<div class="stamp"><i data-i="heart"></i></div>
+<div class="lines"><i></i><i></i><i></i></div>
+<div class="sign" data-en="With love,&lt;br&gt;the Tadawa family">مع المحبة،<br>عائلة تداوىٰ</div>
 </div></div></section>
 
 <section class="slide brand">
-<div class="hb" data-peak=".5" data-s="1.7" data-tone="white" style="top:900px"></div>
-<div class="pad" style="display:flex;flex-direction:column;justify-content:center;padding-bottom:300px">
-<img src="img/logo-white.svg" alt="TADAWA تداوىٰ" style="width:420px;align-self:flex-start;margin-bottom:70px" data-a data-en-alt="TADAWA">
-<h1 data-a style="font-size:116px;line-height:1.3;font-weight:700" data-en="Thank you, everyone">شكراً لكم جميعاً</h1>
-<p class="lead" data-a style="font-size:40px" data-en="Your questions and ideas are welcome now · Happy New Year!">أسئلتكم وأفكاركم مرحّب بها الآن · كل عام وأنتم بخير!</p>
+<div class="hb" data-peak=".7" data-s="1.6" data-tone="white" style="top:930px"></div>
+<div class="avatar" data-a><span class="ring"></span><span class="ring"></span><div class="core">DA</div><span class="badge"><i data-i="star"></i><span  data-en="New to the team">انضمت حديثاً</span></span></div>
+<div class="pad" style="display:flex;flex-direction:column;justify-content:center;padding-bottom:280px;max-width:1150px">
+<p class="eyebrow" data-a style="font-size:34px" data-en="Please welcome">نرحّب بـ</p>
+<h1 data-a style="font-size:110px;line-height:1.3;font-weight:700" data-en="Dr. Dima Alhakawati">د. ديما الحكواتي</h1>
+<p class="lead" data-a style="font-size:34px" data-en="Our new Head of Family Medicine&lt;br&gt;Family Medicine Team Lead &amp;amp; Medical Operations Coordinator">رئيسة قسم طب الأسرة الجديدة<br>قائدة فريق طب الأسرة ومنسقة العمليات الطبية</p>
+</div></section>
+
+<section class="slide light"><div class="pad">
+<p class="eyebrow" data-a  data-en="From January 2027">ابتداءً من كانون الثاني 2027</p>
+<h2 data-a  data-en="Dr. Dima is your &lt;em&gt;new medical lead&lt;/em&gt;">د. ديما هي <em>مرجعكم الطبي</em> الجديد</h2>
+<div class="org"><svg viewBox="0 0 1664 560" preserveAspectRatio="none"><path d="M832 150 C 832 230, 166 210, 166 300"/><path d="M832 150 C 832 230, 499 210, 499 300"/><path d="M832 150 C 832 230, 832 210, 832 300"/><path d="M832 150 C 832 230, 1165 210, 1165 300"/><path d="M832 150 C 832 230, 1498 210, 1498 300"/></svg>
+<div class="oc" data-a><div class="av">DA</div><div><b  data-en="Dr. Dima Alhakawati">د. ديما الحكواتي</b><span  data-en="Head of Family Medicine">رئيسة قسم طب الأسرة</span></div></div>
+<div class="onodes"><div class="onode" data-a><i data-i="users"></i><h3  data-en="Family doctors">أطباء الأسرة</h3><p  data-en="Consults and follow-up">الاستشارات والمتابعة</p></div><div class="onode" data-a><i data-i="activity"></i><h3  data-en="GPs">الأطباء العامون</h3><p  data-en="Shifts and urgent cases">المناوبات والحالات الطارئة</p></div><div class="onode" data-a><i data-i="shield"></i><h3  data-en="Nurses and front desk">التمريض والسكرتاريا</h3><p  data-en="The patient&#x27;s clinic experience">تجربة المريض في العيادة</p></div><div class="onode" data-a><i data-i="pin"></i><h3  data-en="Clinics">المراكز</h3><p  data-en="Amman · Al Tafileh · Irbid">عمّان · الطفيلة · إربد</p></div><div class="onode" data-a><i data-i="zap"></i><h3  data-en="The app">التطبيق</h3><p  data-en="Telemedicine 24/7">طبابة عن بعد 24/7</p></div></div></div>
+</div><div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">10</span></div></section>
+
+<section class="slide dark">
+<div class="road"><svg viewBox="0 0 1920 380" preserveAspectRatio="none"><path class="rd" d="M-40 230 C 300 60, 520 60, 720 200 S 1150 330, 1350 170 S 1750 60, 1980 200"/><path class="ln" d="M-40 230 C 300 60, 520 60, 720 200 S 1150 330, 1350 170 S 1750 60, 1980 200"/></svg></div>
+<div class="pad"><p class="eyebrow" data-a  data-en="Looking ahead to 2027">نظرة على 2027</p><h2 data-a  data-en="Next step: &lt;em&gt;the family doctor first&lt;/em&gt;">الخطوة القادمة: <em>طبيب الأسرة أولاً</em></h2></div>
+<div class="rpins"><div class="rpin" data-a><div class="rpm"><i data-i="users"></i></div><div class="rpc"><h3  data-en="Family doctor for companies">طبيب الأسرة للشركات</h3><p  data-en="Employees start with a Tadawa family doctor first.">يبدأ الموظف رحلته مع طبيب الأسرة أولاً.</p></div></div><div class="rpin" data-a><div class="rpm"><i data-i="heart"></i></div><div class="rpc"><h3  data-en="Chronic care">رعاية الأمراض المزمنة</h3><p  data-en="A dedicated team following chronic patients.">فريق مخصص لمتابعة المرضى المزمنين.</p></div></div><div class="rpin" data-a><div class="rpm"><i data-i="zap"></i></div><div class="rpc"><h3  data-en="Better tools">أدوات أحدث</h3><p  data-en="Tablets instead of stations in the clinics.">أجهزة لوحية بدل المحطات في العيادات.</p></div></div><div class="rpin" data-a><div class="rpm"><i data-i="globe"></i></div><div class="rpc"><h3  data-en="New markets">أسواق جديدة</h3><p  data-en="New partners in Jordan and beyond.">شركاء جدد داخل الأردن وخارجه.</p></div></div></div>
+</section>
+
+<section class="slide brand">
+<div class="confetti"><i style="left:43%;background:#ffffff;animation-duration:10.0s;animation-delay:-2.0s;opacity:.85"></i><i style="left:52%;background:#ffffff;animation-duration:8.2s;animation-delay:-4.4s;opacity:.85"></i><i style="left:23%;background:#0e8098;animation-duration:7.2s;animation-delay:-5.9s;opacity:.85"></i><i style="left:81%;background:#E8563F;animation-duration:6.0s;animation-delay:-3.2s;opacity:.85"></i><i style="left:7%;background:#b4dae3;animation-duration:6.1s;animation-delay:-7.7s;opacity:.85"></i><i style="left:78%;background:#ffffff;animation-duration:5.6s;animation-delay:-9.3s;opacity:.85"></i><i style="left:37%;background:#f2c14e;animation-duration:5.1s;animation-delay:-3.6s;opacity:.85"></i><i style="left:10%;background:#0e8098;animation-duration:8.7s;animation-delay:-9.6s;opacity:.85"></i><i style="left:2%;background:#0e8098;animation-duration:6.4s;animation-delay:-9.7s;opacity:.85"></i><i style="left:99%;background:#b4dae3;animation-duration:7.1s;animation-delay:-9.4s;opacity:.85"></i><i style="left:79%;background:#b4dae3;animation-duration:9.1s;animation-delay:-2.9s;opacity:.85"></i><i style="left:24%;background:#f2c14e;animation-duration:6.5s;animation-delay:-2.5s;opacity:.85"></i><i style="left:76%;background:#ffffff;animation-duration:6.7s;animation-delay:-0.1s;opacity:.85"></i><i style="left:5%;background:#f2c14e;animation-duration:5.8s;animation-delay:-7.8s;opacity:.85"></i><i style="left:46%;background:#0e8098;animation-duration:7.9s;animation-delay:-4.4s;opacity:.85"></i><i style="left:26%;background:#f2c14e;animation-duration:9.6s;animation-delay:-1.1s;opacity:.85"></i><i style="left:7%;background:#7fbfcd;animation-duration:8.7s;animation-delay:-6.0s;opacity:.85"></i><i style="left:19%;background:#E8563F;animation-duration:5.2s;animation-delay:-4.9s;opacity:.85"></i><i style="left:31%;background:#0e8098;animation-duration:10.0s;animation-delay:-1.2s;opacity:.85"></i><i style="left:67%;background:#0e8098;animation-duration:8.9s;animation-delay:-4.1s;opacity:.85"></i><i style="left:25%;background:#f2c14e;animation-duration:6.0s;animation-delay:-4.4s;opacity:.85"></i><i style="left:62%;background:#7fbfcd;animation-duration:6.1s;animation-delay:-4.4s;opacity:.85"></i><i style="left:82%;background:#f2c14e;animation-duration:9.2s;animation-delay:-5.0s;opacity:.85"></i><i style="left:4%;background:#7fbfcd;animation-duration:6.3s;animation-delay:-2.4s;opacity:.85"></i><i style="left:26%;background:#ffffff;animation-duration:7.1s;animation-delay:-2.6s;opacity:.85"></i><i style="left:41%;background:#7fbfcd;animation-duration:9.5s;animation-delay:-3.1s;opacity:.85"></i><i style="left:14%;background:#E8563F;animation-duration:7.0s;animation-delay:-9.0s;opacity:.85"></i><i style="left:83%;background:#b4dae3;animation-duration:8.7s;animation-delay:-4.9s;opacity:.85"></i><i style="left:11%;background:#f2c14e;animation-duration:6.1s;animation-delay:-8.7s;opacity:.85"></i><i style="left:21%;background:#0e8098;animation-duration:6.5s;animation-delay:-4.7s;opacity:.85"></i><i style="left:82%;background:#0e8098;animation-duration:9.1s;animation-delay:-5.3s;opacity:.85"></i><i style="left:83%;background:#b4dae3;animation-duration:9.0s;animation-delay:-3.4s;opacity:.85"></i><i style="left:50%;background:#f2c14e;animation-duration:5.4s;animation-delay:-9.7s;opacity:.85"></i><i style="left:80%;background:#b4dae3;animation-duration:6.0s;animation-delay:-3.9s;opacity:.85"></i><i style="left:79%;background:#ffffff;animation-duration:8.8s;animation-delay:-2.7s;opacity:.85"></i><i style="left:7%;background:#ffffff;animation-duration:8.4s;animation-delay:-4.6s;opacity:.85"></i><i style="left:60%;background:#b4dae3;animation-duration:7.0s;animation-delay:-3.9s;opacity:.85"></i><i style="left:0%;background:#ffffff;animation-duration:9.6s;animation-delay:-0.1s;opacity:.85"></i><i style="left:32%;background:#7fbfcd;animation-duration:7.0s;animation-delay:-7.7s;opacity:.85"></i><i style="left:48%;background:#ffffff;animation-duration:7.8s;animation-delay:-8.8s;opacity:.85"></i></div>
+<div class="famimg" data-a><img src="img/family.jpg" alt=""></div>
+<div class="pad" style="display:flex;flex-direction:column;padding-top:150px;max-width:760px">
+<img src="img/logo-white.svg" alt="TADAWA تداوىٰ" style="width:360px;align-self:flex-start;margin-bottom:70px" data-a data-en-alt="TADAWA">
+<h1 data-a style="font-size:100px;line-height:1.3;font-weight:700" data-en="Thank you, everyone">شكراً لكم جميعاً</h1>
+<p class="lead" data-a style="font-size:38px" data-en="Happy New Year!&lt;br&gt;Your questions and ideas are welcome now.">كل عام وأنتم بخير!<br>أسئلتكم وأفكاركم مرحّب بها الآن.</p>
+<p data-a style="margin-top:50px;font-size:34px;font-weight:700" data-en="Your personal doctor, wherever you are!">طبيبك الخاص أينما كنت!</p>
 </div></section>
 
 <div class="curtain" id="curtain" aria-hidden="true"><div class="hb" data-peak=".5" data-s="2.2" data-tone="white" data-static style="top:600px"></div></div>
@@ -481,6 +620,16 @@ html.en .sgrid.big .scard p{font-size:27px}
 <script>
 (function(){
   var I={
+    heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+    video:'<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+    hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+    phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    star:'<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+    flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+    chart:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/>',
+    pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
     home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
     clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
     pill:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
