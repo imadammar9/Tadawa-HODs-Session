@@ -145,10 +145,32 @@ html.en .ctrl .lg{font-family:var(--ar);font-size:20px}
 .mshot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .mk{position:absolute;border:5px solid #E8563F;border-radius:18px;box-shadow:0 0 0 4px rgba(255,255,255,.9)}
 .mk b{position:absolute;top:-28px;left:50%;margin-left:-24px;width:48px;height:48px;border-radius:50%;background:#E8563F;color:#fff;border:3px solid #fff;display:grid;place-items:center;font-size:26px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.c6 .card{padding:20px 30px}
-.c6 .icbox{width:52px;height:52px;border-radius:14px;font-size:28px;margin-bottom:10px}
-.c6 .card h3{font-size:30px}
-.c6 .card p{font-size:23px;line-height:1.55;margin-top:6px}
+/* employee benefits: two main perks, one supporting */
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.perk{background:var(--white);color:var(--ink);border-radius:var(--r-lg);padding:40px 48px 34px}
+.perk .big{display:block;font-size:128px;font-weight:700;line-height:1.2;color:var(--teal)}
+.perk h3{font-size:40px;line-height:1.35;margin-top:4px}
+.perk p{font-size:28px;line-height:1.6;margin:8px 0 0;color:var(--ink-600)}
+.perk.wide{grid-column:1/-1;display:flex;align-items:center;gap:56px;background:rgba(255,255,255,.14);color:var(--white);padding:22px 48px}
+.perk.wide .big{font-size:96px;color:var(--white);white-space:nowrap}
+.perk.wide h3{margin:0}
+.perk.wide p{color:rgba(255,255,255,.86)}
+/* company gains: loss ratio leads to renewal, four supporting gains beside it */
+.gains{display:grid;grid-template-columns:1.12fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:22px;margin-top:34px;height:664px}
+.gains .card{padding:30px 36px}
+.gains .icbox{width:60px;height:60px;border-radius:16px;font-size:32px;margin-bottom:16px}
+.gains .card h3{font-size:34px}
+.gains .card p{font-size:26px;line-height:1.6;margin-top:8px}
+.gains .chain{grid-row:1/-1;display:flex;flex-direction:column;justify-content:space-between;padding:36px 42px}
+.gains .chain h3{font-size:40px}
+.gains .chain p{font-size:27px}
+.then{display:flex;align-items:center;gap:20px;font-size:36px;color:var(--white)}
+.then::before,.then::after{content:"";flex:1;height:1.5px;background:var(--line-on-brand)}
+html.en .gains .card p{font-size:24px;line-height:1.5}
+html.en .gains .card h3{font-size:31px}
+html.en .gains .chain h3{font-size:38px}
+html.en .gains .chain p{font-size:25px}
+.gains .chain .icbox{width:54px;height:54px;font-size:29px;margin-bottom:10px}
 /* referral detour */
 .detour{position:relative;height:120px;margin-top:6px}
 .detour svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--teal);stroke-width:3.5;stroke-dasharray:10 9;stroke-linecap:round;stroke-linejoin:round}
@@ -409,21 +431,38 @@ html.en .detour svg{transform:scaleX(-1)}
   <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">15</span></div>
 </section>
 
+<!-- Employee benefits -->
+<section class="slide brand">
+  <div class="hb" data-peak=".62" data-s=".7" data-tone="white" style="top:990px"></div>
+  <div class="pad" style="padding-top:96px">
+    <p class="eyebrow" data-a data-en="What your employees gain">ما الذي يكسبه الموظف</p>
+    <h2 data-a style="font-size:64px" data-en="No copayment online, and free referrals">استشارات بلا نسبة تحمّل، وتحويلات مجانية</h2>
+    <div class="perks">
+      <div class="perk" data-a><span class="big num">0%</span><h3 data-en="No copayment for online visits">بدون نسبة تحمّل على الاستشارات عن بعد</h3><p data-en="On the Tadawa app, with Treat Me Now or a booked Remote Visit.">عبر تطبيق تداوىٰ، سواء اخترت عالجني الآن أو حجزت استشارة عن بعد.</p></div>
+      <div class="perk" data-a><span class="big" data-en="Free">مجاناً</span><h3 data-en="Free referrals">تحويلات طبية مجانية</h3><p data-en="Your family doctor issues the referral to a specialist at no charge when your case needs one.">يُصدر طبيب الأسرة التحويل إلى الطبيب المختص دون مقابل حين تستدعي الحالة ذلك.</p></div>
+      <div class="perk wide" data-a><span class="big" data-en="&lt;span class=&quot;num&quot;&gt;7&lt;/span&gt; days"><span class="num">7</span> أيام</span><div><h3 data-en="Free follow-up for the same case">متابعة مجانية للحالة نفسها</h3><p data-en="Need to see the doctor again within 7 days for the same case? The follow-up is free.">إذا احتجت إلى مراجعة الطبيب خلال <span class="num">7</span> أيام للحالة نفسها، فالمتابعة مجانية.</p></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- Company benefits -->
 <section class="slide light">
   <div class="pad" style="padding-top:84px">
     <p class="eyebrow" data-a data-en="What the company gains">ما الذي تكسبه الشركة</p>
     <h2 data-a style="font-size:60px" data-en="Organised primary care, &lt;em&gt;and insurance that costs less&lt;/em&gt;">رعاية أولية منظّمة، <em>وتأمين أقل كلفة</em></h2>
-    <div class="c4 c6" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px">
-      <div class="card hero" data-a><div class="icbox"><i data-i="bars"></i></div><h3 data-en="A lower loss ratio">نسبة خسارة أقل</h3><p data-en="When most cases are resolved by the family doctor, unnecessary claims drop, and so does the loss ratio on the company policy.">حين تُحل معظم الحالات عند طبيب الأسرة تقل المطالبات غير الضرورية، فتنخفض نسبة الخسارة في بوليصة الشركة.</p></div>
-      <div class="card" data-a><div class="icbox"><i data-i="shield"></i></div><h3 data-en="Better renewal terms">تجديد بشروط أفضل</h3><p data-en="A lower loss ratio puts the company in a stronger position at renewal: a better price, or wider benefits for employees.">نسبة خسارة أقل تمنح الشركة موقفاً أقوى عند التجديد: سعر أفضل أو منافع أوسع للموظفين.</p></div>
+    <div class="gains">
+      <div class="card hero chain" data-a>
+        <div class="link"><div class="icbox"><i data-i="bars"></i></div><h3 data-en="A lower loss ratio">نسبة خسارة أقل</h3><p data-en="When most cases are resolved by the family doctor, unnecessary claims drop, and so does the loss ratio on the company policy.">حين تُحل معظم الحالات عند طبيب الأسرة تقل المطالبات غير الضرورية، فتنخفض نسبة الخسارة في بوليصة الشركة.</p></div>
+        <div class="then" aria-hidden="true"><i data-i="down"></i></div>
+        <div class="link"><div class="icbox"><i data-i="shield"></i></div><h3 data-en="Better renewal terms">تجديد بشروط أفضل</h3><p data-en="A lower loss ratio puts the company in a stronger position at renewal: a better price, or wider benefits for employees.">نسبة خسارة أقل تمنح الشركة موقفاً أقوى عند التجديد: سعر أفضل أو منافع أوسع للموظفين.</p></div>
+      </div>
       <div class="card" data-a><div class="icbox"><i data-i="check"></i></div><h3 data-en="Referrals where they belong">تحويلات في مكانها</h3><p data-en="Fewer avoidable emergency and specialist visits, and a referral to the right specialist when one is needed.">زيارات أقل للطوارئ والمختصين دون داعٍ، وتحويل إلى المختص المناسب حين يلزم.</p></div>
       <div class="card" data-a><div class="icbox"><i data-i="clock"></i></div><h3 data-en="Less absence, more productivity">غياب أقل وإنتاجية أعلى</h3><p data-en="A consultation takes minutes from the workplace, and sick leave is issued after a real consultation.">الاستشارة تتم في دقائق من مكان العمل، والإجازة المرضية تصدر بعد استشارة طبية فعلية.</p></div>
-      <div class="card" data-a><div class="icbox"><i data-i="activity"></i></div><h3 data-en="Prevention and chronic care">وقاية ومتابعة للأمراض المزمنة</h3><p data-en="Early detection and regular follow-up prevent complications that are costly for the employee and the company.">الكشف المبكر والمتابعة المنتظمة يمنعان مضاعفات مكلفة على الموظف والشركة.</p></div>
+      <div class="card" data-a><div class="icbox"><i data-i="calendar"></i></div><h3 data-en="Prevention and chronic care">وقاية ومتابعة للأمراض المزمنة</h3><p data-en="Early detection and regular follow-up prevent complications that are costly for the employee and the company.">الكشف المبكر والمتابعة المنتظمة يمنعان مضاعفات مكلفة على الموظف والشركة.</p></div>
       <div class="card" data-a><div class="icbox"><i data-i="home"></i></div><h3 data-en="More satisfied employees">موظفون أكثر رضا</h3><p data-en="A doctor available around the clock for employees and their families is a benefit they feel every day.">طبيب متاح للموظف وعائلته على مدار الساعة منفعة يلمسها كل يوم، وتعزز ارتباطه بالشركة.</p></div>
     </div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">16</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">17</span></div>
 </section>
 
 
@@ -440,7 +479,7 @@ html.en .detour svg{transform:scaleX(-1)}
       <div class="card" data-a><span class="bignum num">04</span><h3 data-en="Share your feedback">شاركونا ملاحظاتكم</h3><p data-en="We welcome your teams' questions and suggestions, so we can keep improving the service.">يسعدنا سماع أسئلة فرقكم واقتراحاتها لنطوّر الخدمة باستمرار.</p></div>
     </div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">17</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">18</span></div>
 </section>
 
 <!-- 14 Guide cover -->
@@ -472,7 +511,7 @@ html.en .detour svg{transform:scaleX(-1)}
     </div>
     <div style="display:grid;place-items:center" data-a data-float><div data-tilt class="phone noisland" style="width:370px"><img src="img/home.jpg" alt="الشاشة الرئيسية لتطبيق تداوىٰ" data-en-alt="Tadawa app home screen"></div></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">19</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">20</span></div>
 </section>
 
 <!-- Getting started -->
@@ -488,7 +527,7 @@ html.en .detour svg{transform:scaleX(-1)}
     </div>
     <div class="tip" data-a style="margin-top:60px" data-en="&lt;i data-i=&quot;bulb&quot;&gt;&lt;/i&gt;The next slides walk through each step on screens from the app."><i data-i="bulb"></i>الشرائح التالية تشرح كل خطوة على شاشات من التطبيق نفسه.</div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">20</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">21</span></div>
 </section>
 
 <!-- 15 Download the app -->
@@ -507,7 +546,7 @@ html.en .detour svg{transform:scaleX(-1)}
     </div>
     <div class="media" data-a><div class="qr dl"><img src="img/qr.png" alt="رمز QR لتحميل تطبيق تداوىٰ" data-en-alt="QR code to download the Tadawa app"><b data-en="Download the Tadawa app">حمّل تطبيق تداوىٰ</b><span class="lat">App Store · Google Play</span></div></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">21</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">22</span></div>
 </section>
 
 <!-- 16 Create account -->
@@ -527,7 +566,7 @@ html.en .detour svg{transform:scaleX(-1)}
     </div>
     <div class="mshot" data-a><img src="img/mark-signup.jpg" alt="شاشة إنشاء حساب جديد مع تحديد حقلي الهاتف والرقم الوطني" data-en-alt="Create account screen with the phone and national ID fields marked"><span class="mk" style="left:8%;top:41.5%;width:84%;height:23%"><b class="num">3</b></span></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">22</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">23</span></div>
 </section>
 
 <!-- 26 Insurance -->
@@ -546,7 +585,7 @@ html.en .detour svg{transform:scaleX(-1)}
     </div>
     <div class="mshot" data-a><img src="img/mark-insurance.jpg" alt="شاشة التأمين مع تحديد اسم الشركة ورقم البطاقة وتاريخ الانتهاء" data-en-alt="Insurance screen with company, card number and expiry date marked"><span class="mk" style="left:3%;top:19.5%;width:66%;height:32.5%"></span></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">23</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">24</span></div>
 </section>
 
 <!-- 17 Family -->
@@ -565,7 +604,7 @@ html.en .detour svg{transform:scaleX(-1)}
     </div>
     <div class="mshot" data-a><img src="img/mark-family.jpg" alt="شاشة إضافة فرد جديد مع تحديد حقول الاسم" data-en-alt="Add new member screen with the name fields marked"><span class="mk" style="left:3%;top:37.5%;width:94%;height:53%"><b class="num">3</b></span></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">24</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">25</span></div>
 </section>
 
 <!-- 15 Home tour -->
@@ -602,7 +641,7 @@ html.en .detour svg{transform:scaleX(-1)}
       <div class="tc hl" data-a data-hot="9"><span class="tn num">9</span><div><b data-en="My Health tab">تبويب صحتي</b><span data-en="Appointments, medications and vitals">المواعيد والأدوية والمؤشرات الحيوية</span></div></div>
     </div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">25</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">26</span></div>
 </section>
 
 <!-- 18 Treat me -->
@@ -621,7 +660,7 @@ html.en .detour svg{transform:scaleX(-1)}
     </div>
     <div class="mshot" data-a><img src="img/mark-treat.jpg" alt="شاشة عالجني الآن مع تحديد زر المتابعة" data-en-alt="Treat Me Now screen with the Continue button marked"><span class="mk" style="left:3%;top:86%;width:94%;height:9.5%"><b class="num">2</b></span></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">26</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">27</span></div>
 </section>
 
 <!-- 19 Remote consult -->
@@ -640,7 +679,7 @@ html.en .detour svg{transform:scaleX(-1)}
     </div>
     <div class="mshot" data-a><img src="img/mark-remote.jpg" alt="شاشة اختيار الطبيب مع تحديد التاريخ وزر الذهاب إلى المواعيد" data-en-alt="Choose a doctor screen with the date and the Go to Appointments button marked"><span class="mk" style="left:3%;top:64%;width:94%;height:9%"><b class="num">2</b></span><span class="mk" style="left:3%;top:21.5%;width:94%;height:7.5%"><b class="num" style="left:12%">3</b></span></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">27</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">28</span></div>
 </section>
 
 <!-- 20 Clinic visit -->
@@ -659,7 +698,7 @@ html.en .detour svg{transform:scaleX(-1)}
     </div>
     <div class="mshot" data-a><img src="img/mark-clinic.jpg" alt="صفحة الطبيب مع تحديد جدول المواعيد" data-en-alt="Doctor page with the schedule marked"><span class="mk" style="left:2%;top:84%;width:96%;height:15.2%"><b class="num" style="left:40%">3</b></span></div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">28</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">29</span></div>
 </section>
 
 <!-- Rest of the app -->
@@ -675,7 +714,7 @@ html.en .detour svg{transform:scaleX(-1)}
       <div class="card hero" data-a><div class="icbox"><i data-i="activity"></i></div><h3 data-en="Vitals">المؤشرات الحيوية</h3><p data-en="Inside My Health. Update eight measurements so your doctor sees the trend, not a single reading.">داخل «صحتي». حدّث ثمانية قياسات ليرى طبيبك الاتجاه لا قراءة واحدة.</p></div>
     </div>
   </div>
-  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">29</span></div>
+  <div class="foot"><img src="img/logo-color.svg" alt=""><span class="pg">30</span></div>
 </section>
 
 
@@ -686,7 +725,7 @@ html.en .detour svg{transform:scaleX(-1)}
     <h1 data-a style="font-size:190px;line-height:1.2;font-weight:700" data-en="Questions?">أسئلة؟</h1>
     <p data-a style="margin:36px 0 0;font-size:40px;line-height:1.6;color:var(--on-brand-muted)" data-en="We&#x27;re happy to answer all your questions">نسعد بالإجابة على جميع استفساراتكم</p>
   </div>
-  <div class="foot"><span></span><span class="pg">30</span></div>
+  <div class="foot"><span></span><span class="pg">31</span></div>
 </section>
 
 <!-- 30 Close -->
@@ -712,7 +751,7 @@ html.en .detour svg{transform:scaleX(-1)}
   <button id="lang" title="English" aria-label="Switch to English" data-en-title="العربية" data-en-aria-label="التبديل إلى العربية"><span class="lg" data-en="ع">EN</span></button>
   <button id="fs" title="ملء الشاشة" aria-label="ملء الشاشة" data-en-title="Full screen" data-en-aria-label="Full screen"><i data-i="max"></i></button>
   <button id="next" title="التالية" aria-label="الشريحة التالية" data-en-title="Previous" data-en-aria-label="Previous slide"><i data-i="left"></i></button>
-  <span class="count" id="count">1 / 31</span>
+  <span class="count" id="count">1 / 32</span>
   <button id="prev" title="السابقة" aria-label="الشريحة السابقة" data-en-title="Next" data-en-aria-label="Next slide"><i data-i="right"></i></button>
 </nav>
 
@@ -927,6 +966,7 @@ html.en .sgrid.big .scard p{font-size:27px}
     bars:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
     key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
     arrow:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+    down:'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
     left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>',
     max:'<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>'
   };
